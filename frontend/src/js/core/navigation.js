@@ -40,7 +40,7 @@ const EXTERNAL_LINKS = [
   {
     name: "Notas",
     url: "https://notas-w25e.onrender.com/",
-    icon: "assets/icons/notas.svg",
+    icon: "assets/icons/notes.svg",
   },
 
 
