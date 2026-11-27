@@ -37,6 +37,11 @@ const EXTERNAL_LINKS = [
     url: "https://www.banamex.com/localizador-de-sucursales?lid=MX|index-H4-Information-IrLocalizadorSucursales-ES",
     icon: "assets/icons/sucursales.svg",
   },
+  {
+    name: "Notas",
+    url: "https://notas-w25e.onrender.com/",
+    icon: "assets/icons/notas.svg",
+  },
 
 
 ];
