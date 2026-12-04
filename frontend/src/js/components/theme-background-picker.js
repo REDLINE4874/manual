@@ -65,7 +65,7 @@ class ThemeBackgroundPicker extends HTMLElement {
           background: var(--bg, hsl(0 0% 93%));
           color: var(--text, var(--ink, #12232c));
           box-shadow: 0 14px 34px rgba(15, 23, 42, .2);
-          font: 13px var(--font-body, Inter, sans-serif);
+          font: 13px var(--font-body, "Plus Jakarta Sans", sans-serif);
         }
         .popover[hidden] { display: none; }
         @media (max-width: 900px) {
@@ -83,14 +83,14 @@ class ThemeBackgroundPicker extends HTMLElement {
         .popover-title {
           margin: 0 0 12px;
           color: var(--custom-accent-text, var(--ink, #12232c));
-          font: 700 14px var(--font-display, sans-serif);
+          font: 700 14px var(--font-display, "Plus Jakarta Sans", sans-serif);
         }
         .saved-section[hidden] { display: none; }
         .saved-section { margin: 0 0 14px; }
         .saved-title {
           margin: 0 0 9px;
           color: var(--text-muted, var(--ink-soft, #4b5b63));
-          font: 700 10px var(--font-body, Inter, sans-serif);
+          font: 700 10px var(--font-body, "Plus Jakarta Sans", sans-serif);
           letter-spacing: .7px;
           text-transform: uppercase;
         }
@@ -126,7 +126,7 @@ class ThemeBackgroundPicker extends HTMLElement {
           border-radius: 50%;
           background: var(--text-muted, #4b5b63);
           color: var(--bg, #fff);
-          font: 700 12px/1 var(--font-body, Inter, sans-serif);
+          font: 700 12px/1 var(--font-body, "Plus Jakarta Sans", sans-serif);
           cursor: pointer;
         }
         .saved-option:focus-visible,
@@ -153,7 +153,7 @@ class ThemeBackgroundPicker extends HTMLElement {
           align-items: center;
           gap: 7px;
           color: var(--text, var(--ink, #12232c));
-          font: 600 12px var(--font-body, Inter, sans-serif);
+          font: 600 12px var(--font-body, "Plus Jakarta Sans", sans-serif);
         }
         .color-input {
           display: grid;
@@ -173,16 +173,16 @@ class ThemeBackgroundPicker extends HTMLElement {
         .color-result { display: flex; align-items: center; gap: 10px; }
         .result-preview { width: 48px; height: 48px; flex: none; border: 1px solid rgba(100,116,139,.45); border-radius: 9px; background: hsl(40 25% 93%); box-shadow: 0 2px 6px rgba(15,23,42,.16); }
         .result-details { display: grid; gap: 3px; }
-        .result-label { color: var(--text-muted, #56636b); font: 600 10px var(--font-body, Inter, sans-serif); }
-        .result-hex { color: var(--text, #12232c); font: 700 12px var(--font-body, Inter, sans-serif); letter-spacing: .35px; }
+        .result-label { color: var(--text-muted, #56636b); font: 600 10px var(--font-body, "Plus Jakarta Sans", sans-serif); }
+        .result-hex { color: var(--text, #12232c); font: 700 12px var(--font-body, "Plus Jakarta Sans", sans-serif); letter-spacing: .35px; }
         .hsl-row { display: grid; gap: 9px; }
-        .hsl-field { display: grid; grid-template-columns: 16px minmax(0, 1fr) 48px; align-items: center; gap: 8px; color: var(--text-muted, #56636b); font: 700 10px var(--font-body, Inter, sans-serif); }
+        .hsl-field { display: grid; grid-template-columns: 16px minmax(0, 1fr) 48px; align-items: center; gap: 8px; color: var(--text-muted, #56636b); font: 700 10px var(--font-body, "Plus Jakarta Sans", sans-serif); }
         .hsl-slider { --slider-track: hsl(0 0% 70%); --slider-thumb-color: hsl(200 21% 20%); width: 100%; min-width: 0; height: 24px; margin: 0; padding: 0; appearance: none; border: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
         .hsl-slider::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--slider-track); }
         .hsl-slider::-webkit-slider-thumb { width: 16px; height: 16px; margin-top: -5px; appearance: none; border: 2px solid #fff; border-radius: 50%; background: var(--slider-thumb-color); box-shadow: 0 1px 4px #0008; }
         .hsl-slider::-moz-range-track { height: 6px; border: 0; border-radius: 99px; background: var(--slider-track); }
         .hsl-slider::-moz-range-thumb { width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; background: var(--slider-thumb-color); box-shadow: 0 1px 4px #0008; }
-        .hsl-input { width: 48px; height: 30px; box-sizing: border-box; border: 1px solid var(--input-border, var(--border, rgba(15,23,42,.2))); border-radius: 8px; background: var(--input-bg, hsl(0 0% 93%)); color: var(--text, #12232c); text-align: center; font: 600 11px var(--font-body, Inter, sans-serif); }
+        .hsl-input { width: 48px; height: 30px; box-sizing: border-box; border: 1px solid var(--input-border, var(--border, rgba(15,23,42,.2))); border-radius: 8px; background: var(--input-bg, hsl(0 0% 93%)); color: var(--text, #12232c); text-align: center; font: 600 11px var(--font-body, "Plus Jakarta Sans", sans-serif); }
         .hex-input {
           width: 90px;
           height: 36px;
@@ -192,7 +192,7 @@ class ThemeBackgroundPicker extends HTMLElement {
           border-radius: 10px;
           background: var(--input-bg, hsl(0 0% 93%));
           color: var(--text, var(--ink, #12232c));
-          font: 700 13px/1 var(--font-body, Inter, sans-serif);
+          font: 700 13px/1 var(--font-body, "Plus Jakarta Sans", sans-serif);
           letter-spacing: .45px;
           text-transform: uppercase;
           text-align: center;
@@ -208,7 +208,7 @@ class ThemeBackgroundPicker extends HTMLElement {
           border: 0;
           background: transparent;
           color: var(--custom-accent-text, var(--brand-teal, #003848));
-          font: 600 11px var(--font-body, Inter, sans-serif);
+          font: 600 11px var(--font-body, "Plus Jakarta Sans", sans-serif);
           cursor: pointer;
         }
         .save-color {
@@ -219,7 +219,7 @@ class ThemeBackgroundPicker extends HTMLElement {
           border-radius: 8px;
           background: var(--custom-control-background, var(--brand-teal, #003848));
           color: var(--custom-control-text, #fff);
-          font: 600 12px var(--font-body, Inter, sans-serif);
+          font: 600 12px var(--font-body, "Plus Jakarta Sans", sans-serif);
           cursor: pointer;
         }
         .save-color:hover { background: var(--custom-control-hover, var(--brand-teal-hover, #00556c)); }

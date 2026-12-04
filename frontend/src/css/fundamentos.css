@@ -67,7 +67,7 @@
   --radius-md: 11px;
   --radius-sm: 8px;
 
-  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
   --font-display: var(--font-body);
   --font-size-body: 16px;
   --font-size-page-title: clamp(20px, 2.2vw, 28px);

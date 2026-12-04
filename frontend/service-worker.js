@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'manual-banamex-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v5`;
+const CACHE_NAME = `${CACHE_PREFIX}v6`;
 const APP_SHELL = new URL('./', self.location.href).toString();
 
 self.addEventListener('install', (event) => {

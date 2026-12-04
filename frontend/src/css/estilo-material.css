@@ -1,0 +1,758 @@
+:root {
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size-adjust: from-font;
+}
+
+body :is(button, input, select, textarea) {
+  font-family: var(--font-body);
+}
+
+body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+}
+
+html[data-visual-style="soft"] {
+  color-scheme: light;
+
+  --bg: #F8FAFD;
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #F0F4F9;
+  --surface-gold: #FEF7E0;
+  --ink: #1F1F1F;
+  --ink-soft: #444746;
+  --ink-muted: #5F6368;
+  --line: #DDE3EA;
+  --line-strong: #C4C9D0;
+
+  --brand-teal: #0B57D0;
+  --brand-teal-hover: #0842A0;
+  --brand-teal-text: #0B57D0;
+  --brand-on-teal: #FFFFFF;
+  --sidebar-bg: #F0F4F9;
+  --sidebar-text: #1F1F1F;
+  --sidebar-text-soft: #444746;
+  --sidebar-muted: #5F6368;
+  --sidebar-item: #444746;
+  --sidebar-hover: #E8F0FE;
+  --sidebar-active: #D3E3FD;
+  --sidebar-border: #DDE3EA;
+  --sidebar-tooltip-bg: #1F1F1F;
+
+  --card-border: #DDE3EA;
+  --card-border-strong: #C4C9D0;
+  --card-highlight: rgba(255, 255, 255, .7);
+  --card-shadow-inset: transparent;
+  --input-bg: #F0F4F9;
+  --code-bg: #F0F4F9;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .04), 0 4px 12px rgba(0, 0, 0, .03);
+  --shadow-hover: 0 2px 6px rgba(0, 0, 0, .06), 0 8px 20px rgba(0, 0, 0, .05);
+  --shadow-nav: 0 2px 8px rgba(0, 0, 0, .05), 0 8px 20px rgba(0, 0, 0, .035);
+  --elevation-border: transparent;
+  --elevation-shadow: var(--shadow);
+  --modal-overlay: rgba(31, 31, 31, .48);
+  --scrollbar-track: #F8FAFD;
+  --scrollbar-thumb: #C4C9D0;
+  --scrollbar-thumb-hover: #9299A2;
+
+  --radius-lg: 24px;
+  --radius-md: 20px;
+  --radius-sm: 12px;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --font-size-body: 1rem;
+  --font-size-page-title: clamp(1.75rem, 1.35rem + 1.25vw, 2.25rem);
+  --font-size-subtitle: 1rem;
+  --font-size-navigation: .875rem;
+  --font-size-table: .875rem;
+  --font-size-table-heading: .875rem;
+  --font-size-field-label: .875rem;
+}
+
+html[data-visual-style="soft"] body:is(
+  .dark,
+  .dark-mode,
+  .dark-theme,
+  [data-theme="dark"]
+) {
+  color-scheme: dark;
+
+  --bg: #131314;
+  --paper: #1E1F20;
+  --surface: #1E1F20;
+  --surface-soft: #282A2C;
+  --surface-gold: #412D00;
+  --ink: #E3E3E3;
+  --ink-soft: #C4C7C5;
+  --ink-muted: #AEB3B0;
+  --line: #333537;
+  --line-strong: #45484B;
+
+  --brand-teal: #0B57D0;
+  --brand-teal-hover: #0842A0;
+  --brand-teal-text: #A8C7FA;
+  --brand-on-teal: #FFFFFF;
+  --sidebar-bg: #1E1F20;
+  --sidebar-text: #E3E3E3;
+  --sidebar-text-soft: #C4C7C5;
+  --sidebar-muted: #AEB3B0;
+  --sidebar-item: #C4C7C5;
+  --sidebar-hover: #333537;
+  --sidebar-active: #004A77;
+  --sidebar-border: #333537;
+  --sidebar-tooltip-bg: #282A2C;
+
+  --card-border: #333537;
+  --card-border-strong: #45484B;
+  --card-highlight: rgba(255, 255, 255, .06);
+  --input-bg: #282A2C;
+  --code-bg: #282A2C;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .24);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, .34);
+  --shadow-nav: 0 4px 14px rgba(0, 0, 0, .32);
+  --modal-overlay: rgba(0, 0, 0, .68);
+  --scrollbar-track: #131314;
+  --scrollbar-thumb: #444746;
+  --scrollbar-thumb-hover: #5F6368;
+}
+
+html[data-visual-style="soft"][data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #131314;
+  --paper: #1E1F20;
+  --surface: #1E1F20;
+  --surface-soft: #282A2C;
+  --surface-gold: #412D00;
+  --ink: #E3E3E3;
+  --ink-soft: #C4C7C5;
+  --ink-muted: #AEB3B0;
+  --line: #333537;
+  --line-strong: #45484B;
+  --brand-teal: #0B57D0;
+  --brand-teal-hover: #0842A0;
+  --brand-teal-text: #A8C7FA;
+  --brand-on-teal: #FFFFFF;
+  --sidebar-bg: #1E1F20;
+  --sidebar-text: #E3E3E3;
+  --sidebar-text-soft: #C4C7C5;
+  --sidebar-muted: #AEB3B0;
+  --sidebar-item: #C4C7C5;
+  --sidebar-hover: #282A2C;
+  --sidebar-active: #004A77;
+  --sidebar-border: #333537;
+  --sidebar-tooltip-bg: #282A2C;
+  --card-border: #333537;
+  --card-border-strong: #45484B;
+  --input-bg: #282A2C;
+  --code-bg: #282A2C;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .24);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, .34);
+  --shadow-nav: 0 4px 14px rgba(0, 0, 0, .32);
+  --modal-overlay: rgba(0, 0, 0, .68);
+  --scrollbar-track: #131314;
+  --scrollbar-thumb: #444746;
+  --scrollbar-thumb-hover: #5F6368;
+}
+
+html[data-visual-style="soft"] body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+html[data-visual-style="soft"] :is(button, input, select, textarea) {
+  font-family: var(--font-body);
+}
+
+html[data-visual-style="soft"] :is(h1, h2, h3, h4, .nav-item, .nav-subitem, .utility-action, .utility-links__trigger) {
+  font-family: var(--font-display);
+}
+
+html[data-visual-style="soft"] :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+html[data-visual-style="soft"] :is(p, li, dd, dt, blockquote) {
+  text-wrap: pretty;
+}
+
+html[data-visual-style="soft"] :is(.sidebar, .topbar, .utility-nav, .mobile-preferences-bar, #utilityNav.utility-nav--mobile, .mobile-navigation-more) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  box-shadow: var(--shadow-nav);
+}
+
+html[data-visual-style="soft"] .sidebar {
+  scrollbar-color: var(--scrollbar-thumb) var(--sidebar-bg);
+}
+
+html[data-visual-style="soft"] .sidebar::-webkit-scrollbar-track {
+  background: var(--sidebar-bg);
+}
+
+html[data-visual-style="soft"] .sidebar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
+
+html[data-visual-style="soft"] .brand-block {
+  border-color: var(--line);
+}
+
+html[data-visual-style="soft"] :is(
+  .nav-item,
+  .nav-subitem,
+  .nav-dropdown-trigger,
+  .utility-action,
+  .utility-links__trigger,
+  .sidebar-toggle,
+  .mobile-navigation-category-toggle
+) {
+  border-color: transparent;
+  border-radius: 999px;
+  color: var(--sidebar-item);
+  box-shadow: none;
+}
+
+html[data-visual-style="soft"] :is(
+  .nav-item,
+  .utility-action,
+  .utility-links__trigger,
+  .sidebar-toggle,
+  .mobile-navigation-category-toggle
+):is(:hover, :focus-visible) {
+  border-color: var(--line);
+  background: var(--sidebar-hover);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html[data-visual-style="soft"] :is(
+  .nav-item.active,
+  .utility-action.active,
+  .internal-tab.is-active,
+  .admin-view .admin-tab.is-active
+) {
+  border-color: transparent;
+  background: var(--sidebar-active);
+  color: var(--brand-teal-text);
+  box-shadow: none;
+}
+
+html[data-visual-style="soft"] :is(
+  .nav-item.active:hover,
+  .utility-action.active:hover,
+  .internal-tab.is-active:hover,
+  .admin-view .admin-tab.is-active:hover
+) {
+  background: color-mix(in srgb, var(--brand-teal) 18%, var(--paper));
+  color: var(--brand-teal-text);
+}
+
+html[data-visual-style="soft"] :is(.utility-links__menu, .personalization-menu__panel, .mobile-navigation-more) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-hover);
+}
+
+html[data-visual-style="soft"] .utility-links__menu a {
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+html[data-visual-style="soft"] .utility-links__menu a:hover {
+  background: var(--surface-soft);
+}
+
+html[data-visual-style="soft"] :is(
+  .tcard,
+  .digito-card,
+  .costos-panel,
+  .extra-block,
+  .calc-card,
+  .admin-card,
+  .validation-column,
+  .commission-summary__item,
+  .commission-step,
+  .commission-month,
+  .document-frame-wrap,
+  .floating-window,
+  .site-auth-card,
+  .profiling-card,
+  .profiling-options-section,
+  .profiling-suggested-card,
+  .profiling-alt-card,
+  .redencion-container,
+  .redencion-card,
+  .waiver-block,
+  .modal-box
+) {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: box-shadow .18s ease, transform .18s ease, background-color .18s ease;
+}
+
+html[data-visual-style="soft"] :is(
+  .tcard,
+  .digito-card,
+  .costos-panel,
+  .extra-block,
+  .calc-card,
+  .admin-card,
+  .validation-column,
+  .commission-summary__item,
+  .commission-step,
+  .commission-month,
+  .profiling-card,
+  .profiling-options-section,
+  .profiling-suggested-card,
+  .profiling-alt-card,
+  .redencion-card,
+  .waiver-block
+):hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+html[data-visual-style="soft"] :is(.detail-segment-tag, .updated-badge) {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+html[data-visual-style="soft"] .document-frame-wrap {
+  background: var(--paper);
+}
+
+html[data-visual-style="soft"] .floating-window {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html[data-visual-style="soft"] :is(
+  .field input,
+  .field select:not(.custom-select),
+  .field textarea,
+  .site-auth-form input,
+  .calculator-select__trigger,
+  .admin-view input,
+  .admin-view select,
+  .admin-view textarea,
+  .note-editor input,
+  .note-editor textarea
+) {
+  min-height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--input-bg);
+  color: var(--ink);
+  font: 500 1rem/1.4 var(--font-body);
+  box-shadow: none;
+}
+
+html[data-visual-style="soft"] :is(
+  .field input,
+  .field select:not(.custom-select),
+  .field textarea,
+  .site-auth-form input,
+  .calculator-select__trigger,
+  .admin-view input,
+  .admin-view select,
+  .admin-view textarea,
+  .note-editor input,
+  .note-editor textarea
+):is(:hover, :focus-visible) {
+  border-color: var(--brand-teal);
+  background: var(--paper);
+}
+
+html[data-visual-style="soft"] :is(
+  .field input,
+  .field select:not(.custom-select),
+  .field textarea,
+  .site-auth-form input,
+  .calculator-select__trigger,
+  .admin-view input,
+  .admin-view select,
+  .admin-view textarea,
+  .note-editor input,
+  .note-editor textarea
+):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand-teal-text) 34%, transparent);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+html[data-visual-style="soft"] :is(.field label, .site-auth-form label, .admin-view label) {
+  color: var(--ink-soft);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+html[data-visual-style="soft"] :is(
+  .digito-btn,
+  .open-script,
+  .documents-view__external,
+  .benefit-link-button,
+  .notes-button,
+  .notes-button--secondary,
+  .site-auth-submit,
+  .detail-header .stat-button
+) {
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  box-shadow: none;
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+
+html[data-visual-style="soft"] :is(.digito-btn, .open-script, .documents-view__external, .site-auth-submit) {
+  background: var(--brand-teal);
+  color: var(--brand-on-teal);
+}
+
+html[data-visual-style="soft"] :is(.digito-btn, .open-script, .documents-view__external, .site-auth-submit):hover:not(:disabled) {
+  background: var(--brand-teal-hover);
+  color: var(--brand-on-teal);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+html[data-visual-style="soft"] :is(button, a, input, select, textarea):focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal-text) 34%, transparent);
+}
+
+html[data-visual-style="soft"] .site-auth-screen .site-auth-card {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow-hover);
+}
+
+html[data-visual-style="soft"] .site-auth-card::before {
+  height: 6px;
+  border: 0;
+  background: var(--brand-red);
+}
+
+html[data-visual-style="soft"] .site-auth-screen .site-auth-form input {
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-visual-style="soft"] .site-auth-screen .site-auth-form input:focus-visible {
+  box-shadow: var(--focus, 0 0 0 3px color-mix(in srgb, var(--brand-teal) 24%, transparent));
+  transform: none;
+}
+
+html[data-visual-style="soft"] .site-auth-screen .site-auth-submit {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-visual-style="soft"] .site-auth-screen .site-auth-submit:hover:not(:disabled) {
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+html[data-visual-style="soft"] .site-auth-screen .site-auth-submit:active:not(:disabled) {
+  box-shadow: none;
+  transform: scale(.98);
+}
+
+html[data-visual-style="soft"] .site-auth-screen .site-auth-submit:focus-visible {
+  outline: 2px solid var(--brand-teal-text);
+  outline-offset: 2px;
+}
+
+html[data-visual-style="soft"] .result {
+  border-radius: 20px;
+  background: var(--brand-teal);
+  color: var(--brand-on-teal);
+}
+
+html[data-visual-style="soft"] .result.pink {
+  background: var(--brand-red);
+  color: var(--brand-on-red);
+}
+
+html[data-visual-style="soft"] .calc-results :is(.rl, .rv) {
+  color: inherit;
+}
+
+html[data-visual-style="soft"] .formula-note {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-soft);
+}
+
+html[data-visual-style="soft"] .modal-box {
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html[data-visual-style="soft"] .modal-close {
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+html[data-visual-style="soft"] :is(.main .view h1, .site-auth-card h1) {
+  font-family: var(--font-display);
+  font-size: var(--font-size-page-title);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+html[data-visual-style="soft"] :is(
+  .sidebar,
+  .topbar,
+  .utility-nav,
+  .mobile-preferences-bar,
+  #utilityNav.utility-nav--mobile,
+  .mobile-navigation-more,
+  .utility-links__menu,
+  .personalization-menu__panel,
+  .tcard,
+  .digito-card,
+  .costos-panel,
+  .extra-block,
+  .calc-card,
+  .stat,
+  .admin-card,
+  .validation-column,
+  .commission-hero,
+  .commission-summary__item,
+  .commission-eligibility,
+  .commission-step,
+  .commission-rule,
+  .commission-month,
+  .commission-note,
+  .document-frame-wrap,
+  .floating-window,
+  .site-auth-card,
+  .profiling-card,
+  .profiling-options-section,
+  .profiling-suggested-card,
+  .profiling-alt-card,
+  .redencion-container,
+  .redencion-card,
+  .waiver-block,
+  .modal-box,
+  .formula-note,
+  .site-auth-form input,
+  .field input,
+  .field select:not(.custom-select),
+  .field textarea,
+  .calculator-select__trigger,
+  .admin-view input,
+  .admin-view select,
+  .admin-view textarea,
+  .note-editor input,
+  .note-editor textarea,
+  .digito-btn,
+  .nav-item,
+  .nav-subitem,
+  .nav-dropdown-trigger,
+  .utility-action,
+  .utility-links__trigger,
+  .sidebar-toggle,
+  .mobile-navigation-category-toggle,
+  .site-auth-link,
+  .notes-button,
+  .notes-button--secondary,
+  .documents-view__external,
+  .documents-view__floating,
+  .open-script,
+  .benefit-link-button,
+  .detail-header .stat-button,
+  .commission-icon
+) {
+  border: 0;
+}
+
+html[data-visual-style="soft"] .brand-block {
+  border-bottom: 0;
+}
+
+html[data-visual-style="soft"] :is(.nav-group + .nav-group, .nav-calc) {
+  border-top: 0;
+}
+
+html[data-visual-style="soft"] :is(.nav-item, .utility-action, .utility-links__trigger, .sidebar-toggle, .mobile-navigation-category-toggle):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal-text) 28%, transparent);
+}
+
+html[data-visual-style="soft"] :is(.tcard, .digito-card, .costos-panel, .extra-block, .calc-card, .admin-card, .validation-column, .commission-summary__item, .commission-step, .commission-month, .document-frame-wrap, .floating-window, .site-auth-card, .profiling-card, .profiling-options-section, .profiling-suggested-card, .profiling-alt-card, .redencion-container, .redencion-card, .waiver-block, .modal-box) {
+  background-color: var(--paper);
+}
+
+html[data-visual-style="soft"] :is(.sidebar, .mobile-navigation-more) {
+  background-color: var(--sidebar-bg);
+}
+
+html[data-visual-style="soft"] :is(.stat, .detail-segment-tag, .updated-badge, .formula-note, .commission-rule, .commission-note, .site-auth-link, .notes-button--secondary, .profiling-option-btn, .profiling-interest-chip, .profiling-card-chip) {
+  background-color: var(--surface-soft);
+  box-shadow: none;
+}
+
+html[data-visual-style="soft"] :is(.commission-hero, .commission-eligibility) {
+  background: color-mix(in srgb, var(--brand-teal) 8%, var(--paper));
+  box-shadow: var(--shadow);
+}
+
+html[data-visual-style="soft"] :is(.commission-icon, .commission-step__number, .commission-hero-badge) {
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-visual-style="soft"] .commission-icon {
+  background: var(--surface-soft);
+}
+
+html[data-visual-style="soft"] :is(.commission-month--success, .commission-month--warning) {
+  border-top: 0;
+}
+
+html[data-visual-style="soft"] :is(.commission-eligibility, .commission-rule, .commission-note, .commission-icon, .commission-month strong) {
+  border: 0;
+}
+
+html[data-visual-style="soft"] :is(.validation-column-header, .admin-card__header, .admin-form-section, .admin-validity-launcher, .admin-users-table th, .admin-users-table td, .admin-users-table tr, .page-footer, .floating-window__toolbar) {
+  border: 0;
+}
+
+html[data-visual-style="soft"] :is(.validation-column-header, .admin-form-section, .admin-validity-launcher, .admin-users-table thead th) {
+  background: var(--surface-soft);
+}
+
+html[data-visual-style="soft"] :is(.validation-card-list li, .admin-users-table tbody tr, .profiling-card-chip, .profiling-option-btn, .profiling-interest-chip) {
+  border: 0;
+  background: var(--surface-soft);
+}
+
+html[data-visual-style="soft"] :is(.calculator-select__menu, .utility-links__menu, .personalization-menu__panel) {
+  border: 0;
+}
+
+html[data-visual-style="soft"] :is(
+  .field input,
+  .field select:not(.custom-select),
+  .field textarea,
+  .site-auth-form input,
+  .calculator-select__trigger,
+  .admin-view input,
+  .admin-view select,
+  .admin-view textarea,
+  .note-editor input,
+  .note-editor textarea
+) {
+  border: 0;
+}
+
+html[data-visual-style="soft"] :is(
+  .field input,
+  .field select:not(.custom-select),
+  .field textarea,
+  .site-auth-form input,
+  .calculator-select__trigger,
+  .admin-view input,
+  .admin-view select,
+  .admin-view textarea,
+  .note-editor input,
+  .note-editor textarea
+):focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal-text) 34%, transparent);
+}
+
+html[data-visual-style="soft"] .site-auth-link:hover:not(:disabled),
+html[data-visual-style="soft"] .notes-button--secondary:hover:not(:disabled) {
+  background: var(--sidebar-active);
+  color: var(--brand-teal-text);
+}
+
+html[data-visual-style="soft"] :is(.detail-segment-tag, .updated-badge) {
+  background: var(--surface-soft);
+}
+
+html[data-visual-style="soft"] .commission-month strong {
+  background: var(--surface-soft);
+}
+
+html[data-visual-style="soft"] .commission-month--warning strong {
+  background: color-mix(in srgb, var(--brand-red) 14%, var(--paper));
+}
+
+html[data-visual-style="soft"] :is(.commission-month--success strong, .commission-month--warning strong) {
+  color: var(--ink);
+}
+
+html[data-visual-style="soft"] :is(
+  [class*="commission-"],
+  [class*="profiling-"],
+  [class*="validation-"],
+  [class*="admin-"],
+  [class*="detail-"],
+  [class*="internal-tab"]
+) {
+  border: 0;
+}
+
+html[data-visual-style="soft"] .validation-table-section {
+  border-top: 0;
+}
+
+html[data-visual-style="soft"] .validation-warning {
+  border: 0;
+  background: color-mix(in srgb, var(--brand-red) 10%, var(--paper));
+}
+
+html[data-visual-style="soft"] .detail-header .costos-panel .stat::before {
+  display: none;
+}
+
+html[data-visual-style="soft"] .nav-submenu {
+  border: 0;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+html[data-visual-style="soft"] .admin-users-table tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+html[data-visual-style="soft"] :is(button, a, input, select, textarea):focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal-text) 34%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual-style="soft"] *,
+  html[data-visual-style="soft"] *::before,
+  html[data-visual-style="soft"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
