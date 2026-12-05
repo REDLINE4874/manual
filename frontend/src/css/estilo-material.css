@@ -491,7 +491,7 @@ html[data-visual-style="soft"] .result {
 
 html[data-visual-style="soft"] .result.pink {
   background: var(--brand-red);
-  color: var(--brand-on-red);
+  color: #fff;
 }
 
 html[data-visual-style="soft"] .calc-results :is(.rl, .rv) {
