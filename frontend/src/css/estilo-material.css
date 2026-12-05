@@ -410,8 +410,7 @@ html[data-visual-style="soft"] :is(
   .benefit-link-button,
   .notes-button,
   .notes-button--secondary,
-  .site-auth-submit,
-  .detail-header .stat-button
+  .site-auth-submit
 ) {
   border: 0;
   border-radius: 999px;
@@ -584,7 +583,6 @@ html[data-visual-style="soft"] :is(
   .documents-view__floating,
   .open-script,
   .benefit-link-button,
-  .detail-header .stat-button,
   .commission-icon
 ) {
   border: 0;

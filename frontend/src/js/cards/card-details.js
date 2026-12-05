@@ -1,6 +1,29 @@
 /* ============================================================
    RENDER: detalle de tarjeta
    ============================================================ */
+let detailHeaderCompactUpdatePending = false;
+
+function updateDetailHeaderCompactState() {
+  if (detailHeaderCompactUpdatePending) return;
+  detailHeaderCompactUpdatePending = true;
+
+  requestAnimationFrame(() => {
+    detailHeaderCompactUpdatePending = false;
+    const header = document.querySelector(".detail-header");
+    if (!header) return;
+
+    const isDesktop = window.matchMedia("(min-width: 901px)").matches;
+    const compact = isDesktop && header.getBoundingClientRect().top <= 96;
+    header.classList.toggle(
+      "is-compact",
+      compact,
+    );
+  });
+}
+
+window.addEventListener("scroll", updateDetailHeaderCompactState, { passive: true });
+window.addEventListener("resize", updateDetailHeaderCompactState);
+
 function openCard(id) {
   const c = CARDS.find((x) => x.id === id);
   if (!c) return;
@@ -99,27 +122,30 @@ function openCard(id) {
       : "";
 
   cont.innerHTML = `
-    <h1 class="detail-page-title">${c.name}</h1>
-
     <div class="detail-header">
-      <div class="detail-img-col">
-        <div class="detail-segment-tag"><span class="dot" style="background:${c.color}"></span>${seg.label}</div>
-        <div class="detail-img-wrap"><img src="${c.image}" alt="${c.name}"></div>
-      </div>
-
       <div class="costos-panel" style="--accent:${c.color}">
-        <div class="costos-title">Costos y comisiones</div>
-        <div class="costos-grid">
-          <div class="stat"><div class="label">Ingresos mensuales</div><div class="value">${c.income}</div></div>
-          <div class="stat"><div class="label">CAT anual</div><div class="value">${c.cat}</div></div>
-          <div class="stat"><div class="label">Tasa de interés anual</div><div class="value">${c.rate}</div></div>
-          <div class="stat"><div class="label">Administración mensual</div><div class="value">${c.admin}</div></div>
-          <div class="stat"><div class="label">Adicional</div><div class="value">${c.additional}</div></div>
-          <button class="stat stat-button" type="button" onclick="openScript()">
-            <span class="label">Script de venta</span>
-            <span class="value">Ver guion de venta <span aria-hidden="true">→</span></span>
-          </button>
-        </div>
+        <img class="detail-compact-card" src="${c.image}" alt="" aria-hidden="true">
+        <div class="costos-content">
+          <div class="costos-hero">
+            <img class="costos-hero__image" src="${c.image}" alt="">
+            <div class="costos-hero__copy">
+              <span class="costos-hero__segment">${seg.label}</span>
+              <h1 class="costos-hero__title">${c.name}</h1>
+              <span class="costos-hero__subtitle">Tarjeta de crédito · Banamex</span>
+            </div>
+          </div>
+          <div class="costos-title">Costos y comisiones</div>
+          <div class="costos-grid">
+            <div class="stat"><div class="label">Ingresos mensuales</div><div class="value">${c.income}</div></div>
+            <div class="stat"><div class="label">CAT anual</div><div class="value">${c.cat}</div></div>
+            <div class="stat"><div class="label">Tasa de interés anual</div><div class="value">${c.rate}</div></div>
+            <div class="stat"><div class="label">Administración mensual</div><div class="value">${c.admin}</div></div>
+            <div class="stat"><div class="label">Adicional</div><div class="value">${c.additional}</div></div>
+            <button class="stat stat-button" type="button" onclick="openScript()">
+              <span class="label">Script de venta</span>
+              <span class="value">Ver guion de venta</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -158,4 +184,5 @@ function openCard(id) {
   const navBtn = document.querySelector(`.nav-item[data-card="${id}"]`);
   if (navBtn) navBtn.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
+  updateDetailHeaderCompactState();
 }

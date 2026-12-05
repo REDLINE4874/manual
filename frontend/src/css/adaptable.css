@@ -479,21 +479,12 @@
         background: transparent;
         backdrop-filter: none;
     }
-    .detail-img-col{
-        align-items:center;
-        width:100%;
-    }
-    .detail-page-title,
-    .costos-panel{
-        width: 100%;
-    }
-    .detail-page-title{
-        text-align:center;
-    }
+    .detail-compact-card{display:none;}
+    .costos-panel{width:100%;}
 
     .costos-panel{padding:12px;}
 
-    .costos-title{margin-bottom:8px;}
+    .costos-title{margin-bottom:0;}
 
 }
 
