@@ -55,11 +55,14 @@ begin
   end if;
 
   insert into auth.users (
-    instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, confirmation_token,
+    instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+    confirmation_token, recovery_token, email_change_token_new, email_change,
+    email_change_token_current, reauthentication_token, phone_change, phone_change_token,
     raw_app_meta_data, raw_user_meta_data, created_at, updated_at, is_sso_user, is_anonymous
   ) values (
     '00000000-0000-0000-0000-000000000000', created_user_id, 'authenticated', 'authenticated',
-    normalized_email, extensions.crypt(target_password, extensions.gen_salt('bf', 10)), now(), '',
+    normalized_email, extensions.crypt(target_password, extensions.gen_salt('bf', 10)), now(),
+    '', '', '', '', '', '', '', '',
     '{"provider":"email","providers":["email"]}'::jsonb,
     jsonb_build_object('username', normalized_username),
     now(), now(), false, false
@@ -86,8 +89,22 @@ end;
 $$;
 
 update auth.users
-set confirmation_token = ''
-where confirmation_token is null
+set confirmation_token = coalesce(confirmation_token, ''),
+    recovery_token = coalesce(recovery_token, ''),
+    email_change_token_new = coalesce(email_change_token_new, ''),
+    email_change = coalesce(email_change, ''),
+    email_change_token_current = coalesce(email_change_token_current, ''),
+    reauthentication_token = coalesce(reauthentication_token, ''),
+    phone_change = coalesce(phone_change, ''),
+    phone_change_token = coalesce(phone_change_token, '')
+where (confirmation_token is null
+  or recovery_token is null
+  or email_change_token_new is null
+  or email_change is null
+  or email_change_token_current is null
+  or reauthentication_token is null
+  or phone_change is null
+  or phone_change_token is null)
   and deleted_at is null;
 
 insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
