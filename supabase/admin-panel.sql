@@ -59,11 +59,22 @@ begin
     raw_app_meta_data, raw_user_meta_data, created_at, updated_at, is_sso_user, is_anonymous
   ) values (
     '00000000-0000-0000-0000-000000000000', created_user_id, 'authenticated', 'authenticated',
-    normalized_email, extensions.crypt(target_password, extensions.gen_salt('bf')), now(),
+    normalized_email, extensions.crypt(target_password, extensions.gen_salt('bf', 10)), now(),
     '{"provider":"email","providers":["email"]}'::jsonb,
     jsonb_build_object('username', normalized_username),
     now(), now(), false, false
   );
+
+  insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
+  values (
+    created_user_id::text,
+    created_user_id,
+    jsonb_build_object('sub', created_user_id::text, 'email', normalized_email, 'email_verified', true),
+    'email',
+    now(),
+    now()
+  )
+  on conflict do nothing;
 
   insert into public.profiles (id, username, role, blocked)
   values (created_user_id, normalized_username, 'user', false)
@@ -73,6 +84,23 @@ begin
   return created_user_id;
 end;
 $$;
+
+insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
+select u.id::text, u.id,
+  jsonb_build_object(
+    'sub', u.id::text,
+    'email', lower(u.email),
+    'email_verified', u.email_confirmed_at is not null
+  ),
+  'email', now(), now()
+from auth.users u
+where u.email is not null
+  and u.deleted_at is null
+  and u.raw_app_meta_data->>'provider' = 'email'
+  and not exists (
+    select 1 from auth.identities i where i.user_id = u.id and i.provider = 'email'
+  )
+on conflict do nothing;
 
 create or replace function public.delete_admin_user(target_user_id uuid)
 returns void
@@ -127,8 +155,16 @@ begin
     raise exception 'No encontramos ese usuario.';
   end if;
   update auth.users
-  set encrypted_password = extensions.crypt(target_password, extensions.gen_salt('bf')), updated_at = now()
+  set encrypted_password = extensions.crypt(target_password, extensions.gen_salt('bf', 10)), updated_at = now()
   where id = target_user_id;
+
+  insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
+  select u.id::text, u.id,
+    jsonb_build_object('sub', u.id::text, 'email', lower(u.email), 'email_verified', u.email_confirmed_at is not null),
+    'email', now(), now()
+  from auth.users u
+  where u.id = target_user_id and u.email is not null
+  on conflict do nothing;
 end;
 $$;
 

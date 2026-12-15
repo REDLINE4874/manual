@@ -106,7 +106,8 @@ panel administrativo, ejecuta después `supabase/admin-panel.sql`.
 Además de los permisos y datos de tarjetas, este script permite a un administrador
 activo crear cuentas con correo, nombre de usuario y contraseña, cambiar
 contraseñas y eliminar usuarios desde Panel administrativo > Usuarios. Las
-contraseñas se guardan como hash en Supabase Auth; el administrador debe comunicar
+contraseñas se guardan como hash en Supabase Auth y el script crea o repara la
+identidad de correo necesaria para iniciar sesión. El administrador debe comunicar
 las contraseñas temporales de forma segura. Para aplicar cambios posteriores,
 vuelve a ejecutar `supabase/admin-panel.sql` en el editor SQL de Supabase.
 
