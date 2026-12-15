@@ -21,12 +21,12 @@ siteAuthScreen.innerHTML = `
 
     <div id="siteAuthLoginPanel">
       
-      <form class="site-auth-form" id="siteAuthLoginForm" autocomplete="off">
+      <form class="site-auth-form" id="siteAuthLoginForm">
         <label>Usuario
           <input id="siteAuthLoginUsername" type="text" autocomplete="username" minlength="3" required />
         </label>
         <label>Contraseña
-          <input id="siteAuthLoginPassword" type="password" autocomplete="off" required />
+          <input id="siteAuthLoginPassword" type="password" autocomplete="current-password" required />
         </label>
         <button class="site-auth-submit" type="submit">Iniciar sesión</button>
       </form>
@@ -146,21 +146,69 @@ async function submitSiteAuthLogin(event) {
   const submit = siteAuthLoginForm.querySelector("button[type=submit]");
   submit.disabled = true;
   setSiteAuthStatus("Iniciando sesion...");
-  const { data: email, error: lookupError } = await window.SUPABASE_AUTH_CLIENT.rpc(
-    "get_auth_email_by_username",
-    { target_username: siteAuthLoginUsername.value.trim() },
-  );
-  if (lookupError || !email) {
+  let loginStage = "la búsqueda del nombre de usuario";
+  try {
+    const { data: email, error: lookupError } = await window.SUPABASE_AUTH_CLIENT.rpc(
+      "get_auth_email_by_username",
+      { target_username: siteAuthLoginUsername.value.trim() },
+    );
+    if (lookupError) {
+      console.error("No se pudo consultar la cuenta para iniciar sesión.", {
+        code: lookupError.code,
+        status: lookupError.status,
+      });
+      setSiteAuthStatus(
+        lookupError.code === "PGRST202" || lookupError.code === "42883"
+          ? "Falta actualizar la búsqueda de usuarios en Supabase. Ejecuta supabase/profiles.sql."
+          : lookupError.status >= 500
+            ? `Supabase respondió con un error ${lookupError.status} al consultar la cuenta. Revisa los registros de API en el panel de Supabase.`
+            : /failed to fetch|network|fetch error/.test(`${lookupError.name || ""} ${lookupError.message || ""}`.toLowerCase())
+              ? `Falló la búsqueda del usuario (${lookupError.name || "error de red"}). Revisa la conexión del navegador.`
+              : "No se pudo consultar la cuenta. Revisa la conexión y la configuración de Supabase.",
+        true,
+      );
+      return;
+    }
+    if (!email) {
+      setSiteAuthStatus("No encontramos ese nombre de usuario. Verifica cómo aparece en el panel administrativo.", true);
+      return;
+    }
+
+    loginStage = "la autenticación de Supabase";
+    const { error } = await window.SUPABASE_AUTH_CLIENT.auth.signInWithPassword({
+      email,
+      password: siteAuthLoginPassword.value,
+    });
+    if (error) {
+      console.error("Supabase rechazó el inicio de sesión.", {
+        code: error.code,
+        status: error.status,
+      });
+      const errorText = `${error.code || ""} ${error.message || ""}`.toLowerCase();
+      const message = error.code === "email_not_confirmed" || errorText.includes("email not confirmed")
+        ? "El correo de esta cuenta no está confirmado. Pide al administrador que revise la cuenta."
+        : error.status === 429
+          ? "Demasiados intentos. Espera un momento antes de volver a intentarlo."
+          : error.status >= 500
+            ? `Supabase respondió con un error ${error.status} al iniciar sesión. Revisa los registros de Auth en el panel de Supabase.`
+            : /failed to fetch|network|fetch error/.test(errorText)
+              ? `Falló la autenticación de Supabase (${error.name || "error de red"}). Revisa la conexión del navegador.`
+            : "Usuario o contraseña incorrectos.";
+      setSiteAuthStatus(message, true);
+    }
+  } catch (error) {
+    console.error("No se pudo completar el inicio de sesión.", {
+      stage: loginStage,
+      name: error?.name,
+      code: error?.code,
+      status: error?.status,
+    });
+    const errorName = error?.name || "error desconocido";
+    const errorStatus = error?.status ? `, HTTP ${error.status}` : "";
+    setSiteAuthStatus(`Falló ${loginStage} (${errorName}${errorStatus}). Revisa la conexión y vuelve a intentar.`, true);
+  } finally {
     submit.disabled = false;
-    setSiteAuthStatus("Usuario o contrasena incorrectos.", true);
-    return;
   }
-  const { error } = await window.SUPABASE_AUTH_CLIENT.auth.signInWithPassword({
-    email,
-    password: siteAuthLoginPassword.value,
-  });
-  submit.disabled = false;
-  if (error) setSiteAuthStatus("Usuario o contrasena incorrectos.", true);
 }
 
 async function submitSiteAuthRequest(event) {
