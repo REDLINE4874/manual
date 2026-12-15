@@ -2,6 +2,13 @@ const adminNavButton = document.getElementById("adminNavButton");
 const adminUsersTableBody = document.getElementById("adminUsersTableBody");
 const adminStatus = document.getElementById("adminStatus");
 const adminRefreshUsers = document.getElementById("adminRefreshUsers");
+const adminCreateUserForm = document.getElementById("adminCreateUserForm");
+const adminCreateEmail = document.getElementById("adminCreateEmail");
+const adminCreateUsername = document.getElementById("adminCreateUsername");
+const adminCreatePassword = document.getElementById("adminCreatePassword");
+const adminDeleteDialog = document.getElementById("adminDeleteDialog");
+const adminDeleteMessage = document.getElementById("adminDeleteMessage");
+const adminDeleteConfirm = adminDeleteDialog?.querySelector('button[value="delete"]');
 const adminPasswordModal = document.getElementById("adminPasswordModal");
 const adminPasswordClose = document.getElementById("adminPasswordClose");
 const adminPasswordCancel = document.getElementById("adminPasswordCancel");
@@ -31,6 +38,7 @@ const cardSettings = new Map();
 const validityTemplates = new Map();
 const cardDefaults = new Map();
 let adminPasswordTargetId = "";
+let adminDeleteTargetId = "";
 
 function setAdminPasswordModal(open, user = null) {
   adminPasswordModal?.classList.toggle("show", open);
@@ -101,20 +109,78 @@ function escapeAdminHtml(value) {
 }
 
 async function loadAdminUsers() {
-  if (window.currentUserRole !== "admin" || !window.SUPABASE_AUTH_CLIENT) return;
+  if (window.currentUserRole !== "admin" || !window.SUPABASE_AUTH_CLIENT) return false;
   setAdminStatus("Cargando usuarios...");
   const { data, error } = await window.SUPABASE_AUTH_CLIENT.rpc("list_admin_users");
   if (error) {
     console.error("Error al cargar usuarios administrativos:", error);
     setAdminStatus(`No se pudieron cargar los usuarios: ${error.message || "error desconocido"}`, true);
-    return;
+    return false;
   }
   adminUsersTableBody.innerHTML = (data || []).map((user) => `
-    <tr><td>${escapeAdminHtml(user.username)}</td>
+    <tr><td>${escapeAdminHtml(user.username)}</td><td>${escapeAdminHtml(user.email)}</td>
     <td><span class="admin-role ${user.role === "admin" ? "admin-role--admin" : user.blocked ? "admin-role--blocked" : "admin-role--user"}">${user.role === "admin" ? "Administrador" : user.blocked ? "Bloqueado" : "Activo"}</span></td>
     <td class="admin-users-table__actions"><button class="notes-button notes-button--secondary" type="button" data-user-id="${escapeAdminHtml(user.id)}" data-next-blocked="${!user.blocked}" ${user.role === "admin" ? "disabled title=\"Los administradores no se pueden bloquear\"" : ""}>${user.role === "admin" ? "Protegido" : user.blocked ? "Desbloquear" : "Bloquear"}</button>
-    <button class="notes-button notes-button--secondary" type="button" data-password-user-id="${escapeAdminHtml(user.id)}" data-password-username="${escapeAdminHtml(user.username)}">Cambiar contraseña</button></td></tr>`).join("");
+    <button class="notes-button notes-button--secondary" type="button" data-password-user-id="${escapeAdminHtml(user.id)}" data-password-username="${escapeAdminHtml(user.username)}">Cambiar contraseña</button>
+    <button class="notes-button notes-button--secondary" type="button" data-delete-user-id="${escapeAdminHtml(user.id)}" data-delete-username="${escapeAdminHtml(user.username)}" ${user.role === "admin" ? "disabled title=\"Los administradores no se pueden eliminar\"" : ""}>Eliminar</button></td></tr>`).join("");
   setAdminStatus(`${data?.length || 0} usuario(s) encontrado(s).`);
+  return true;
+}
+
+async function createAdminUser(event) {
+  event.preventDefault();
+  const submit = adminCreateUserForm.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  setAdminStatus("Creando usuario...");
+  let error;
+  try {
+    ({ error } = await window.SUPABASE_AUTH_CLIENT.rpc("create_admin_user", {
+      target_email: adminCreateEmail.value.trim(),
+      target_username: adminCreateUsername.value.trim(),
+      target_password: adminCreatePassword.value,
+    }));
+  } catch (requestError) {
+    setAdminStatus(`No se pudo crear el usuario: ${requestError?.message || "error de conexión"}`, true);
+    return;
+  } finally {
+    submit.disabled = false;
+  }
+  if (error) {
+    setAdminStatus(`No se pudo crear el usuario: ${error.message || "error desconocido"}`, true);
+    return;
+  }
+  adminCreateUserForm.reset();
+  const usersLoaded = await loadAdminUsers();
+  if (usersLoaded) setAdminStatus("Usuario creado correctamente.");
+  window.showCustomNotice("La cuenta ya puede iniciar sesión con el nombre de usuario y la contraseña asignados.", {
+    title: "Usuario creado",
+  });
+}
+
+async function deleteAdminUser() {
+  if (!adminDeleteTargetId) return;
+  adminDeleteConfirm.disabled = true;
+  setAdminStatus("Eliminando usuario...");
+  let error;
+  try {
+    ({ error } = await window.SUPABASE_AUTH_CLIENT.rpc("delete_admin_user", {
+      target_user_id: adminDeleteTargetId,
+    }));
+  } catch (requestError) {
+    adminDeleteTargetId = "";
+    setAdminStatus(`No se pudo eliminar el usuario: ${requestError?.message || "error de conexión"}`, true);
+    return;
+  } finally {
+    adminDeleteConfirm.disabled = false;
+  }
+  adminDeleteTargetId = "";
+  if (error) {
+    setAdminStatus(`No se pudo eliminar el usuario: ${error.message || "error desconocido"}`, true);
+    return;
+  }
+  const usersLoaded = await loadAdminUsers();
+  if (usersLoaded) setAdminStatus("Usuario eliminado correctamente.");
+  adminRefreshUsers?.focus();
 }
 
 function applyCardSetting(cardId, setting) {
@@ -216,7 +282,21 @@ async function refreshAdminAccess(session) {
 
 adminNavButton?.addEventListener("click", () => showView("admin"));
 adminRefreshUsers?.addEventListener("click", () => { loadAdminUsers(); loadCardSettings(); });
+adminCreateUserForm?.addEventListener("submit", createAdminUser);
+adminDeleteDialog?.addEventListener("close", () => {
+  const shouldDelete = adminDeleteDialog.returnValue === "delete";
+  adminDeleteDialog.returnValue = "";
+  if (shouldDelete) deleteAdminUser();
+  else adminDeleteTargetId = "";
+});
 adminUsersTableBody?.addEventListener("click", async (event) => {
+  const deleteButton = event.target.closest("[data-delete-user-id]");
+  if (deleteButton) {
+    adminDeleteTargetId = deleteButton.dataset.deleteUserId;
+    adminDeleteMessage.textContent = `Se eliminará permanentemente la cuenta de ${deleteButton.dataset.deleteUsername}. No podrá iniciar sesión. Esta acción no se puede deshacer.`;
+    adminDeleteDialog.showModal();
+    return;
+  }
   const passwordButton = event.target.closest("[data-password-user-id]");
   if (passwordButton) {
     setAdminPasswordModal(true, { id: passwordButton.dataset.passwordUserId, username: passwordButton.dataset.passwordUsername });

@@ -103,10 +103,12 @@ La tabla `profiles` y los usuarios Auth deben existir antes de ejecutar
 `supabase/profiles.sql`. Este script configura la consulta de nombre de usuario
 usada por el inicio de sesión y protege la lectura de perfiles. Para habilitar el
 panel administrativo, ejecuta después `supabase/admin-panel.sql`.
-Además de los permisos y datos de tarjetas, este script crea la función protegida
-que permite a un administrador cambiar la contraseña de cualquier usuario desde
-la tabla de usuarios. La contraseña se guarda como hash en Supabase Auth y el
-administrador debe comunicar la contraseña temporal al usuario de forma segura.
+Además de los permisos y datos de tarjetas, este script permite a un administrador
+activo crear cuentas con correo, nombre de usuario y contraseña, cambiar
+contraseñas y eliminar usuarios desde Panel administrativo > Usuarios. Las
+contraseñas se guardan como hash en Supabase Auth; el administrador debe comunicar
+las contraseñas temporales de forma segura. Para aplicar cambios posteriores,
+vuelve a ejecutar `supabase/admin-panel.sql` en el editor SQL de Supabase.
 
 Para habilitar el apartado de sugerencias, ejecuta `supabase/suggestions.sql`
 después de `supabase/admin-panel.sql`. Los usuarios del manual podrán enviar un

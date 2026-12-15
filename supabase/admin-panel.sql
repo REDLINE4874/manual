@@ -8,14 +8,95 @@ alter table public.profiles add constraint profiles_role_check check (role in ('
 drop function if exists public.list_admin_users();
 drop function if exists public.set_user_role(uuid, text);
 drop function if exists public.set_user_password(uuid, text);
+drop function if exists public.create_admin_user(text, text, text);
+drop function if exists public.delete_admin_user(uuid);
 
 create or replace function public.list_admin_users()
-returns table(id uuid, username text, role text, blocked boolean)
+returns table(id uuid, email text, username text, role text, blocked boolean)
 language plpgsql security definer set search_path = public
 as $$
 begin
-  if not exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin') then raise exception 'No autorizado.'; end if;
-  return query select p.id, p.username, p.role, p.blocked from public.profiles p order by lower(p.username);
+  if not exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin' and not p.blocked) then raise exception 'No autorizado.'; end if;
+  return query
+    select p.id, u.email::text, p.username, p.role, p.blocked
+    from public.profiles p
+    join auth.users u on u.id = p.id
+    order by lower(p.username);
+end;
+$$;
+
+create or replace function public.create_admin_user(target_email text, target_username text, target_password text)
+returns uuid
+language plpgsql security definer set search_path = public, auth, extensions
+as $$
+declare
+  created_user_id uuid := gen_random_uuid();
+  normalized_email text := lower(trim(coalesce(target_email, '')));
+  normalized_username text := trim(coalesce(target_username, ''));
+begin
+  if not exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin' and not p.blocked) then
+    raise exception 'No autorizado.';
+  end if;
+  if char_length(normalized_email) > 254
+    or normalized_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then
+    raise exception 'Escribe un correo electrónico válido.';
+  end if;
+  if char_length(normalized_username) < 3 or char_length(normalized_username) > 50 then
+    raise exception 'El usuario debe tener entre 3 y 50 caracteres.';
+  end if;
+  if target_password is null or char_length(target_password) < 8 then
+    raise exception 'La contraseña debe tener al menos 8 caracteres.';
+  end if;
+  if exists (select 1 from public.profiles p where lower(p.username) = lower(normalized_username)) then
+    raise exception 'Ese nombre de usuario ya está registrado.';
+  end if;
+  if exists (select 1 from auth.users u where lower(u.email) = normalized_email and u.deleted_at is null) then
+    raise exception 'Ese correo electrónico ya está registrado.';
+  end if;
+
+  insert into auth.users (
+    instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+    raw_app_meta_data, raw_user_meta_data, created_at, updated_at, is_sso_user, is_anonymous
+  ) values (
+    '00000000-0000-0000-0000-000000000000', created_user_id, 'authenticated', 'authenticated',
+    normalized_email, extensions.crypt(target_password, extensions.gen_salt('bf')), now(),
+    '{"provider":"email","providers":["email"]}'::jsonb,
+    jsonb_build_object('username', normalized_username),
+    now(), now(), false, false
+  );
+
+  insert into public.profiles (id, username, role, blocked)
+  values (created_user_id, normalized_username, 'user', false)
+  on conflict (id) do update
+    set username = excluded.username, role = 'user', blocked = false;
+
+  return created_user_id;
+end;
+$$;
+
+create or replace function public.delete_admin_user(target_user_id uuid)
+returns void
+language plpgsql security definer set search_path = public, auth
+as $$
+begin
+  if not exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin' and not p.blocked) then
+    raise exception 'No autorizado.';
+  end if;
+  if target_user_id = auth.uid() then
+    raise exception 'No puedes eliminar tu propio usuario.';
+  end if;
+  if exists (select 1 from public.profiles p where p.id = target_user_id and p.role = 'admin') then
+    raise exception 'No puedes eliminar a otro administrador.';
+  end if;
+  if not exists (select 1 from public.profiles p where p.id = target_user_id) then
+    raise exception 'No encontramos ese usuario.';
+  end if;
+
+  delete from public.profiles where id = target_user_id;
+  delete from auth.users where id = target_user_id;
+  if not found then
+    raise exception 'No encontramos ese usuario.';
+  end if;
 end;
 $$;
 
@@ -24,7 +105,7 @@ returns void
 language plpgsql security definer set search_path = public
 as $$
 begin
-  if not exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin') then raise exception 'No autorizado.'; end if;
+  if not exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin' and not p.blocked) then raise exception 'No autorizado.'; end if;
   if target_user_id = auth.uid() then raise exception 'No puedes bloquear tu propio usuario.'; end if;
   if exists (select 1 from public.profiles p where p.id = target_user_id and p.role = 'admin') then raise exception 'No puedes bloquear a otro administrador.'; end if;
   update public.profiles set blocked = target_blocked where id = target_user_id;
@@ -84,11 +165,15 @@ end;
 $$;
 
 revoke all on function public.list_admin_users() from public;
+revoke all on function public.create_admin_user(text, text, text) from public;
+revoke all on function public.delete_admin_user(uuid) from public;
 revoke all on function public.set_user_blocked(uuid, boolean) from public;
 revoke all on function public.set_user_password(uuid, text) from public;
 revoke all on function public.get_card_settings() from public;
 revoke all on function public.set_card_settings(text, text, text, text, text) from public;
 grant execute on function public.list_admin_users() to authenticated;
+grant execute on function public.create_admin_user(text, text, text) to authenticated;
+grant execute on function public.delete_admin_user(uuid) to authenticated;
 grant execute on function public.set_user_blocked(uuid, boolean) to authenticated;
 grant execute on function public.set_user_password(uuid, text) to authenticated;
 grant execute on function public.get_card_settings() to authenticated;

@@ -114,15 +114,46 @@ const staticPageSections = `
     </div>
   </div>
 
+  <dialog class="admin-delete-dialog" id="adminDeleteDialog" aria-labelledby="adminDeleteTitle" aria-describedby="adminDeleteMessage">
+    <h2 id="adminDeleteTitle">Eliminar usuario</h2>
+    <p id="adminDeleteMessage"></p>
+    <form method="dialog" class="admin-delete-dialog__actions">
+      <button class="notes-button notes-button--secondary" type="submit" value="cancel" autofocus>Cancelar</button>
+      <button class="notes-button" type="submit" value="delete">Eliminar usuario</button>
+    </form>
+  </dialog>
+
   <section class="view admin-view" id="view-admin">
     <button class="back-link" data-view="home">&#8592; Volver al men&#250;</button>
     <div class="hero admin-view__hero"><div><span class="eyebrow">Acceso restringido</span><h1>Panel administrativo</h1></div></div>
     <div class="admin-tabs" role="tablist" aria-label="Secciones administrativas">
-      <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="admin-panel-users" data-admin-tab="users">Usuarios bloqueados</button>
+      <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="admin-panel-users" data-admin-tab="users">Usuarios</button>
       <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-cards" data-admin-tab="cards">Datos de tarjetas</button>
       <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-suggestions" data-admin-tab="suggestions">Sugerencias</button>
     </div>
-    <div class="admin-card admin-tab-panel" id="admin-panel-users" data-admin-panel="users"><div class="admin-card__header"><div><h2>Usuarios y permisos</h2></div><button class="notes-button notes-button--secondary" id="adminRefreshUsers" type="button">Actualizar</button></div><p class="admin-status" id="adminStatus" role="status"></p><div class="admin-users-table-wrap"><table class="admin-users-table"><thead><tr><th>Usuario</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="adminUsersTableBody"></tbody></table></div></div>
+    <div class="admin-card admin-tab-panel" id="admin-panel-users" data-admin-panel="users">
+      <div class="admin-card__header"><div><h2>Usuarios y permisos</h2></div><button class="notes-button notes-button--secondary" id="adminRefreshUsers" type="button">Actualizar</button></div>
+      <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
+      <section class="admin-user-create" aria-labelledby="adminCreateUserTitle">
+        <div class="admin-form-section__heading"><h3 id="adminCreateUserTitle">Dar de alta usuario</h3><p>El usuario podrá iniciar sesión con su nombre de usuario y contraseña.</p></div>
+        <form class="admin-user-create-form" id="adminCreateUserForm">
+          <div class="admin-user-create-form__grid">
+            <label for="adminCreateEmail">Correo electrónico<input id="adminCreateEmail" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required /></label>
+            <label for="adminCreateUsername">Usuario<input id="adminCreateUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="50" required /></label>
+            <label for="adminCreatePassword">Contraseña<input id="adminCreatePassword" name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="adminCreatePasswordHelp" required /></label>
+          </div>
+          <p class="admin-form-help" id="adminCreatePasswordHelp">La contraseña debe tener al menos 8 caracteres.</p>
+          <div class="admin-form-actions"><button class="notes-button" type="submit">Crear usuario</button></div>
+        </form>
+      </section>
+      <div class="admin-users-table-wrap">
+        <table class="admin-users-table">
+          <caption class="admin-users-table__caption">Usuarios registrados</caption>
+          <thead><tr><th scope="col">Usuario</th><th scope="col">Correo</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="adminUsersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
     <div class="admin-card admin-card--settings admin-tab-panel" id="admin-panel-cards" data-admin-panel="cards" hidden><div class="admin-card__header"><div><h2>Datos de tarjetas</h2><p>Los cambios se mostrarán para todos los usuarios del manual.</p></div></div><form class="admin-card-form" id="adminCardForm"><section class="admin-form-section"><div class="admin-form-section__heading"><h3>Información financiera</h3><p>Selecciona la tarjeta y actualiza sus datos principales.</p></div><div class="admin-card-form-grid"><label>Tarjeta<select id="adminCardSelect" class="custom-select" required></select></label><label>CAT<input id="adminCardCat" type="text" required /></label><label>Tasa de interés<input id="adminCardRate" type="text" required /></label><label>Comisión por administración<input id="adminCardAdmin" type="text" required /></label></div></section><div class="admin-validity-launcher"><div><h3>Leyenda Sofom</h3><p>Edita CAT, vigencia, tasa de interés y comisión por administración.</p></div><button class="notes-button notes-button--secondary" id="adminOpenValidity" type="button">Editar leyenda</button></div><div class="admin-form-actions"><button class="notes-button notes-button--secondary" id="adminRestoreCard" type="button">Restaurar valores originales</button><button class="notes-button" type="submit">Guardar datos</button></div></form></div>
     <div class="admin-card admin-tab-panel" id="admin-panel-suggestions" data-admin-panel="suggestions" hidden><div class="admin-card__header"><div><h2>Sugerencias recibidas</h2><p>Solo tú puedes consultar los mensajes enviados desde el manual.</p></div><button class="notes-button notes-button--secondary" id="adminRefreshSuggestions" type="button">Actualizar</button></div><p class="admin-status" id="adminSuggestionsStatus" role="status"></p><div class="suggestions-list" id="adminSuggestionsList"></div></div>
   </section>
