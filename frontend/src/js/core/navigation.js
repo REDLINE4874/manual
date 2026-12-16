@@ -49,6 +49,8 @@ const EXTERNAL_LINKS = [
 const getExternalIconName = (iconPath) =>
   iconPath.split("/").pop().replace(/\.svg$/i, "");
 
+let cardCarouselResizeObserver;
+
 function renderNav() {
   const nav = document.getElementById("navContainer");
   let html = "";
@@ -372,7 +374,9 @@ function renderHome() {
   track.appendChild(clone);
 
   const updateSpeed = () => {
-    const duration = firstSet.getBoundingClientRect().width / 35;
+    const width = firstSet.getBoundingClientRect().width;
+    if (!width) return;
+    const duration = width / 35;
     track.style.setProperty("--carousel-duration", `${duration}s`);
   };
   const getCardStep = () =>
@@ -406,7 +410,9 @@ function renderHome() {
       carousel.scrollLeft += direction * getCardStep();
     });
   });
-  window.addEventListener("resize", updateSpeed);
+  cardCarouselResizeObserver?.disconnect();
+  cardCarouselResizeObserver = new ResizeObserver(updateSpeed);
+  cardCarouselResizeObserver.observe(firstSet);
   updateSpeed();
 }
 
