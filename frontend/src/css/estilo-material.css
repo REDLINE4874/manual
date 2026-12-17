@@ -537,7 +537,6 @@ html[data-visual-style="soft"] :is(
   .extra-block,
   .calc-card,
   .stat,
-  .admin-card,
   .validation-column,
   .commission-hero,
   .commission-summary__item,
@@ -562,7 +561,6 @@ html[data-visual-style="soft"] :is(
   .field input,
   .field select:not(.custom-select),
   .field textarea,
-  .calculator-select__trigger,
   .admin-view input,
   .admin-view select,
   .admin-view textarea,
@@ -657,7 +655,6 @@ html[data-visual-style="soft"] :is(
   .field select:not(.custom-select),
   .field textarea,
   .site-auth-form input,
-  .calculator-select__trigger,
   .admin-view input,
   .admin-view select,
   .admin-view textarea,
@@ -709,7 +706,7 @@ html[data-visual-style="soft"] :is(
   [class*="commission-"],
   [class*="profiling-"],
   [class*="validation-"],
-  [class*="admin-"],
+  [class*="admin-"]:not(.admin-card),
   [class*="detail-"],
   [class*="internal-tab"]
 ) {
@@ -742,6 +739,21 @@ html[data-visual-style="soft"] .admin-users-table tbody tr:hover {
 html[data-visual-style="soft"] :is(button, a, input, select, textarea):focus-visible {
   outline: 0;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-teal-text) 34%, transparent);
+}
+
+html[data-visual-style="soft"] .admin-view .calculator-select .calculator-select__trigger {
+  border: 1.5px solid var(--brand-teal-text);
+  background: color-mix(in srgb, var(--brand-teal-text) 6%, var(--input-bg));
+}
+
+html[data-visual-style="soft"] .admin-view .calculator-select .calculator-select__trigger:is(:hover, :focus-visible),
+html[data-visual-style="soft"] .admin-view .calculator-select.is-open .calculator-select__trigger {
+  border-color: var(--brand-teal-text);
+  background: var(--paper);
+}
+
+html[data-visual-style="soft"] .calculator-select__menu {
+  border: 1px solid var(--card-border-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {
