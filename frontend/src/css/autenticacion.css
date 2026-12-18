@@ -24,6 +24,8 @@ body.site-auth-required .app { display: none; }
 .site-auth-screen[hidden] { display: none; }
 
 .site-auth-screen .site-auth-card {
+  display: grid;
+  gap: var(--space-4);
   position: relative;
   width: min(100%, 460px);
   box-sizing: border-box;
@@ -50,7 +52,7 @@ body.site-auth-required .app { display: none; }
   justify-content: center;
   width: 100%;
   max-width: 100%;
-  margin: 0 auto var(--space-6);
+  margin: 0 auto;
   padding: 0;
   border: 0;
   background: transparent;
@@ -78,7 +80,7 @@ body.dark-theme .site-auth-logo {
 .site-auth-kicker {
   display: block;
   width: fit-content;
-  margin: 0 auto var(--space-6);
+  margin: 0 auto;
   border: 1px solid color-mix(in srgb, var(--brand-red) 45%, var(--line));
   border-radius: 999px;
   padding: var(--space-2) var(--space-3);
@@ -91,7 +93,7 @@ body.dark-theme .site-auth-logo {
 }
 
 .site-auth-screen .site-auth-card h1 {
-  margin: 0 0 var(--space-5);
+  margin: 0;
   color: var(--auth-ink);
   font: 700 clamp(26px, 5vw, 34px)/1.08 var(--font-display);
   letter-spacing: -.03em;
@@ -101,9 +103,14 @@ body.dark-theme .site-auth-logo {
 }
 
 .site-auth-card p {
-  margin: 0 0 var(--space-6);
+  margin: 0;
   color: var(--auth-ink);
   line-height: 1.55;
+}
+
+.site-auth-card > div[id$="Panel"] {
+  display: grid;
+  gap: var(--space-4);
 }
 
 .site-auth-form { display: grid; gap: var(--space-4); }
@@ -143,7 +150,7 @@ body.dark-theme .site-auth-logo {
 
 .site-auth-screen .site-auth-submit {
   min-height: 50px;
-  margin-top: var(--space-1);
+  margin-top: 0;
   border: 2px solid var(--auth-outline);
   border-radius: 7px;
   background: var(--auth-accent);
@@ -166,7 +173,7 @@ body.dark-theme .site-auth-logo {
   width: fit-content;
   max-width: 100%;
   min-height: 44px;
-  margin: var(--space-4) auto 0;
+  margin: 0 auto;
   border: 1px solid var(--line-strong);
   border-radius: 7px;
   padding: var(--space-2) var(--space-3);
@@ -191,7 +198,7 @@ body.dark-theme .site-auth-logo {
   display: inline-flex;
   align-items: center;
   min-height: 18px;
-  margin: var(--space-5) 0 0 !important;
+  margin: 0 !important;
   border: 0;
   border-radius: 7px;
   padding: 0;
@@ -238,7 +245,6 @@ body.custom-background .site-auth-form input:focus-visible { border-color: var(-
     border-radius: 11px;
   }
   .site-auth-logo { width: min(100%, 190px); }
-  .site-auth-kicker { margin-bottom: var(--space-5); }
 }
 
 @media (prefers-reduced-motion: reduce) {

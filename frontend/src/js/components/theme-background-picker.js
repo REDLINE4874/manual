@@ -55,6 +55,8 @@ class ThemeBackgroundPicker extends HTMLElement {
         }
         .popover {
           position: absolute;
+          display: grid;
+          gap: var(--space-3);
           z-index: 120;
           top: calc(100% + 10px);
           right: 0;
@@ -81,14 +83,14 @@ class ThemeBackgroundPicker extends HTMLElement {
           }
         }
         .popover-title {
-          margin: 0 0 12px;
+          margin: 0;
           color: var(--custom-accent-text, var(--ink, #12232c));
           font: 700 14px var(--font-display, "Plus Jakarta Sans", sans-serif);
         }
         .saved-section[hidden] { display: none; }
-        .saved-section { margin: 0 0 14px; }
+        .saved-section { display: grid; gap: var(--space-2); margin: 0; }
         .saved-title {
-          margin: 0 0 9px;
+          margin: 0;
           color: var(--text-muted, var(--ink-soft, #4b5b63));
           font: 700 10px var(--font-body, "Plus Jakarta Sans", sans-serif);
           letter-spacing: .7px;
@@ -168,7 +170,7 @@ class ThemeBackgroundPicker extends HTMLElement {
         }
         .color-preview { width: 100%; height: 100%; border: 1px solid rgba(100,116,139,.38); border-radius: 5px; background: hsl(40 25% 93%); }
         .color-input:focus-visible, .hsl-slider:focus-visible, .hsl-input:focus-visible { outline: 2px solid var(--custom-accent-text, var(--brand-teal, #008ca1)); outline-offset: 2px; }
-        .color-editor { display: grid; gap: 12px; margin-top: 12px; padding: 12px; border: 1px solid var(--border, rgba(15,23,42,.16)); border-radius: 12px; background: var(--bg-2, var(--bg, hsl(0 0% 93%))); }
+        .color-editor { display: grid; gap: var(--space-3); margin-top: 0; padding: var(--space-3); border: 1px solid var(--border, rgba(15,23,42,.16)); border-radius: 12px; background: var(--bg-2, var(--bg, hsl(0 0% 93%))); }
         .color-editor[hidden] { display: none; }
         .color-result { display: flex; align-items: center; gap: 10px; }
         .result-preview { width: 48px; height: 48px; flex: none; border: 1px solid rgba(100,116,139,.45); border-radius: 9px; background: hsl(40 25% 93%); box-shadow: 0 2px 6px rgba(15,23,42,.16); }
@@ -213,7 +215,7 @@ class ThemeBackgroundPicker extends HTMLElement {
         }
         .save-color {
           width: 100%;
-          margin-top: 10px;
+          margin-top: 0;
           padding: 8px 10px;
           border: 1px solid var(--border, rgba(15, 23, 42, .2));
           border-radius: 8px;

@@ -606,9 +606,13 @@ html[data-visual-style="soft"] :is(.sidebar, .mobile-navigation-more) {
   background-color: var(--sidebar-bg);
 }
 
-html[data-visual-style="soft"] :is(.stat, .detail-segment-tag, .updated-badge, .formula-note, .commission-rule, .commission-note, .site-auth-link, .notes-button--secondary, .profiling-option-btn, .profiling-interest-chip, .profiling-card-chip) {
+html[data-visual-style="soft"] :is(.stat:not(.stat-button), .detail-segment-tag, .updated-badge, .formula-note, .commission-rule, .commission-note, .site-auth-link, .notes-button--secondary, .profiling-option-btn:not(.is-selected), .profiling-interest-chip:not(.is-selected), .profiling-card-chip:not(.is-selected)) {
   background-color: var(--surface-soft);
   box-shadow: none;
+}
+
+html[data-visual-style="soft"] .detail-header .costos-panel .stat:not(.stat-button) {
+  background-color: transparent;
 }
 
 html[data-visual-style="soft"] :is(.commission-hero, .commission-eligibility) {
@@ -641,7 +645,7 @@ html[data-visual-style="soft"] :is(.validation-column-header, .admin-form-sectio
   background: var(--surface-soft);
 }
 
-html[data-visual-style="soft"] :is(.validation-card-list li, .admin-users-table tbody tr, .profiling-card-chip, .profiling-option-btn, .profiling-interest-chip) {
+html[data-visual-style="soft"] :is(.validation-card-list li, .admin-users-table tbody tr, .profiling-card-chip:not(.is-selected), .profiling-option-btn:not(.is-selected), .profiling-interest-chip:not(.is-selected)) {
   border: 0;
   background: var(--surface-soft);
 }

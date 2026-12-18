@@ -409,7 +409,7 @@ function renderProfilingUI() {
         <div class="profiling-result-header">
           <div>
             <span class="eyebrow profiling-recommendation-eyebrow">Recomendación Inteligente</span>
-            <h2 style="font-family:var(--font-display); margin:4px 0 0; font-size:1.4rem;">Tarjeta recomendada</h2>
+            <h2 style="font-family:var(--font-display); font-size:1.4rem;">Tarjeta recomendada</h2>
           </div>
           <div class="profiling-badge-group">
             <span class="profiling-priority-badge">Prioridad</span>

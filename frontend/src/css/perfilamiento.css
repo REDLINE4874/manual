@@ -9,6 +9,7 @@
 .profiling-hero {
   margin-bottom: var(--space-6);
 }
+.profiling-hero > div { display: grid; gap: var(--space-2); }
 
 .profiling-hero h1 {
   font-family: var(--font-display);
@@ -16,7 +17,7 @@
   font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.02em;
-  margin: var(--space-1) 0 var(--space-2);
+  margin: 0;
 }
 
 .profiling-hero p {
@@ -80,9 +81,9 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.profiling-panel-heading { margin-bottom: var(--space-6); }
+.profiling-panel-heading { display: grid; gap: var(--space-2); margin-bottom: var(--space-6); }
 .profiling-panel-heading h2 {
-  margin: var(--space-1) 0 0;
+  margin: 0;
   color: var(--ink);
   font: 700 1.3rem/1.25 var(--font-display);
 }
@@ -103,6 +104,7 @@
   justify-items: start;
   width: 100%;
 }
+.profiling-result-header > div:first-child{display:grid;gap:var(--space-2);}
 
 .profiling-result-card .profiling-lim-notice {
   width: fit-content;
@@ -226,6 +228,8 @@
 }
 
 .profiling-alternatives-section {
+  display: grid;
+  gap: var(--space-4);
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -233,7 +237,7 @@
   box-shadow: none;
 }
 
-.profiling-alternatives-section .profiling-panel-heading { margin-bottom: var(--space-4); }
+.profiling-alternatives-section .profiling-panel-heading { margin-bottom: 0; }
 .profiling-alternatives-section .profiling-alternatives { border-top: 0; padding-top: 0; }
 
 /* Columna de Criterios (Izquierda) */
@@ -254,12 +258,12 @@
 .profiling-profile-section > .profiling-section { margin-bottom: 0; }
 .profiling-profile-section .profiling-section__title {
   gap: var(--space-2);
-  margin-bottom: var(--space-2);
+  margin-bottom: 0;
   font-size: 0.96rem;
 }
 
 .profiling-profile-section .profiling-section__subtitle {
-  margin-bottom: var(--space-2);
+  margin-bottom: 0;
 }
 
 .profiling-profile-section .profiling-btn-grid,
@@ -296,7 +300,9 @@
 }
 
 .profiling-section {
-  margin-bottom: var(--space-7);
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: 0;
 }
 
 .profiling-section--client-cards {
@@ -311,7 +317,7 @@
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: var(--space-3);
+  margin-bottom:0;
 }
 
 /* Mantiene alineados los subtÃ­tulos cuando un encabezado ocupa dos lÃ­neas. */
@@ -341,7 +347,7 @@
 }
 
 .profiling-profile-section .profiling-section__subtitle {
-  margin-top: 0;
+  margin:0;
   color: #9b6a00;
   font-weight: 700;
 }
@@ -372,8 +378,7 @@ body.custom-background .profiling-profile-section .profiling-section__subtitle {
 .profiling-section__subtitle {
   font-size: 0.82rem;
   color: var(--ink-muted);
-  margin-top: calc(-1 * var(--space-2));
-  margin-bottom: var(--space-3);
+  margin:0;
 }
 
 /* Grillas de botones de selección (Ingresos y LIM) */
@@ -678,7 +683,7 @@ body.dark-mode .profiling-card-chip.is-selected {
   box-shadow: var(--shadow);
 }
 
-.profiling-suggested-card__info { min-width: 0; }
+.profiling-suggested-card__info { display: grid; gap: var(--space-2); min-width: 0; }
 
 @media (max-width: 500px) {
   .profiling-suggested-card {
@@ -735,7 +740,7 @@ body.dark-mode .profiling-card-chip.is-selected {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--ink);
-  margin: 0 0 var(--space-2);
+  margin: 0;
 }
 
 .profiling-suggested-card__specs {
@@ -744,7 +749,7 @@ body.dark-mode .profiling-card-chip.is-selected {
   gap: var(--space-3);
   font-size: 0.8rem;
   color: var(--ink-soft);
-  margin-bottom: var(--space-3);
+  margin-bottom: 0;
 }
 
 .profiling-suggested-card__specs span strong {
@@ -768,7 +773,7 @@ body.dark-mode .profiling-card-chip.is-selected {
 }
 
 .profiling-income-options__heading {
-  margin-bottom: var(--space-1);
+  margin-bottom: 0;
 }
 
 .profiling-income-recommendation > div {
@@ -857,7 +862,8 @@ body.dark-mode .profiling-card-chip.is-selected {
   font-weight: 800;
 }
 
-.profiling-eligibility-alert strong { display: block; margin-bottom: var(--space-1); }
+.profiling-eligibility-alert > div { display: grid; gap: var(--space-1); }
+.profiling-eligibility-alert strong { display: block; margin-bottom: 0; }
 .profiling-eligibility-alert p { margin: 0; }
 
 body.dark-mode .profiling-eligibility-alert,
@@ -889,7 +895,7 @@ body.custom-background-dark .profiling-eligibility-alert__icon {
   display: grid;
   gap: var(--space-1);
   list-style: none;
-  margin: var(--space-1) 0 0;
+  margin: 0;
   padding: 0;
 }
 
@@ -1001,6 +1007,8 @@ body.custom-background-dark .profiling-eligibility-alert--valid .profiling-eligi
 
 /* Sección "Se recomienda por:" */
 .profiling-reasons {
+  display: grid;
+  gap: var(--space-3);
   background: var(--paper);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
@@ -1012,7 +1020,7 @@ body.custom-background-dark .profiling-eligibility-alert--valid .profiling-eligi
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: var(--space-3);
+  margin-bottom: 0;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -1059,6 +1067,8 @@ body.custom-background-dark .profiling-eligibility-alert--valid .profiling-eligi
 /* Script de ventas rápido */
 /* Otras opciones disponibles */
 .profiling-alternatives {
+  display: grid;
+  gap: var(--space-3);
   border-top: 1px solid var(--line);
   padding-top: var(--space-4);
 }
@@ -1068,7 +1078,7 @@ body.custom-background-dark .profiling-eligibility-alert--valid .profiling-eligi
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--ink-soft);
-  margin-bottom: var(--space-3);
+  margin-bottom: 0;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }

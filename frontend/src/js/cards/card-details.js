@@ -96,7 +96,7 @@ function openCard(id) {
     : '<p class="script-text">Sin información de vigencia.</p>';
 
   const extraContentHtml = c.extraImage
-      ? `<div class="extra-block" style="margin-top:22px;"><h1>${c.extraTitle}</h1><img src="${c.extraImage}" alt="Beneficios ${c.name}"></div>`
+      ? `<div class="extra-block"><h1>${c.extraTitle}</h1><img src="${c.extraImage}" alt="Beneficios ${c.name}"></div>`
       : "";
 
   cont.innerHTML = `
