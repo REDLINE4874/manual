@@ -17,17 +17,17 @@
 .ico[data-icon="sucursales"] { --icon-mask: url("../../assets/icons/sucursales.svg"); }
 .ico[data-icon="notes"] { --icon-mask: url("../../assets/icons/notes.svg"); }
 
-.profiling-launcher { gap: 8px; }
+.profiling-launcher { gap: var(--space-2); }
 .profiling-launcher .ico { width: 16px; height: 16px; background: currentColor; display: inline-block; }
 .profiling-beta-tag--compact {
   background: var(--custom-control-background, hsl(0.00 100.00% 93.00%));
   color: var(--custom-control-text, #003848);
   border: 0;
-  margin-left: 4px;
+  margin-left: var(--space-1);
   font-size: 10px;
-  padding: 1px 6px;
+  padding: var(--space-1) var(--space-2);
 }
-.profiling-hero__eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.profiling-hero__eyebrow { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1); }
 .profiling-hero__eyebrow .eyebrow { margin-bottom: 0; }
-.hero--compact { margin-bottom: 26px; }
+.hero--compact { margin-bottom: var(--space-7); }
 .result--full-width { grid-column: 1 / -1; }

@@ -15,7 +15,7 @@ pre {
 
 .extra-block h1:not(.explora-certificate-title),
 .main .view .extra-block h1:not(.explora-certificate-title) {
-  margin: 14px;
+  margin: var(--space-4);
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.4vw, 1.9rem);
   font-weight: 700;
