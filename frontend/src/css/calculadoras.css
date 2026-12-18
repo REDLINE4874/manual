@@ -1,3 +1,4 @@
+/* ===== calculadoras-y-modales.css ===== */
 /* ---------- Vista de calculadoras ---------- */
 .calc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6); align-items:start;}
 @media(max-width:860px)
@@ -83,7 +84,7 @@ footer.page-footer{
 .open-script{ width:100%; border:none; background:var(--brand-teal); color:white; padding:var(--space-3); border-radius:8px;
   font-size:14px; font-weight:600; transition:.25s;}
 .open-script:hover{ background:var(--brand-teal-hover);}
-.modal{ position:fixed; inset:0; display:flex; justify-content:center; align-items:center; background:var(--modal-overlay); 
+.modal{ position:fixed; inset:0; display:flex; justify-content:center; align-items:center; background:var(--modal-overlay);
   opacity:0;visibility:hidden; transition:.25s; z-index:9999;}
 .modal.show{opacity:1;visibility:visible;}
 .modal-box{display:grid;gap:var(--space-3);width:min(800px, calc(100vw - 24px)); max-height:85vh; overflow:auto; background:var(--paper);border-radius:11px; padding:var(--space-9);

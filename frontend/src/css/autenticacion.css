@@ -1,3 +1,4 @@
+/* ===== autenticacion.css ===== */
 body.site-auth-pending .app,
 body.site-auth-required .app { display: none; }
 

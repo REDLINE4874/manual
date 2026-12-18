@@ -1,3 +1,4 @@
+/* ===== panel-administrativo.css ===== */
 .notes-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;border:1px solid var(--brand-teal);border-radius:10px;padding:var(--space-2) var(--space-4);background:var(--brand-teal);color:#fff;font:600 12px var(--font-body);cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
 .notes-button:hover{background:var(--brand-teal-hover);border-color:var(--brand-teal-hover);transform:translateY(-1px);box-shadow:0 5px 12px color-mix(in srgb,var(--brand-teal) 22%,transparent);}
 .notes-button:focus-visible{outline:2px solid var(--brand-teal);outline-offset:2px;}
