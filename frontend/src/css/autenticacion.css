@@ -113,6 +113,8 @@ body.dark-theme .site-auth-logo {
   gap: var(--space-4);
 }
 
+.site-auth-card > div[id$="Panel"][hidden] { display: none; }
+
 .site-auth-form { display: grid; gap: var(--space-4); }
 
 .site-auth-screen .site-auth-form label {
