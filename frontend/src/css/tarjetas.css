@@ -10,6 +10,10 @@
 .commission-hero-badge strong{font-size:18px;line-height:1;}.commission-hero-badge span:last-child{font-size:11px;opacity:.8;}
 .commission-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-bottom:var(--space-11);}
 .commission-summary__item{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-5);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper);box-shadow:var(--shadow);color:var(--ink-soft);font-size:13px;line-height:1.5;}
+.commission-summary__item{animation:commission-step-arrive 420ms cubic-bezier(.16,1,.3,1) both;}
+.commission-summary__item:nth-child(2){animation-delay:55ms;}
+.commission-summary__item:nth-child(3){animation-delay:110ms;}
+@keyframes commission-step-arrive{from{opacity:0;transform:translateY(14px) scale(.985);}to{opacity:1;transform:translateY(0) scale(1);}}
 .commission-summary__step{color:var(--brand-red-text);font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;}.commission-summary__item h2{margin:0;color:var(--brand-teal-text);font:700 18px/1.15 var(--font-display);}.commission-summary__item p{margin:0;color:var(--ink-soft);}
 .commission-summary__number{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--brand-teal-text);}
 .commission-eligibility{display:flex;gap:var(--space-4);align-items:flex-start;margin:calc(-1 * var(--space-5)) 0 var(--space-11);padding:var(--space-5) var(--space-6);border:1px solid color-mix(in srgb,var(--brand-red) 38%,var(--line));border-left:4px solid var(--brand-red);border-radius:var(--radius-md);background:color-mix(in srgb,var(--brand-red) 6%,var(--paper));}.commission-eligibility__icon{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:var(--brand-red);color:var(--brand-on-red);font:700 16px var(--font-display);}.commission-eligibility > div:not(.commission-eligibility__icon){display:flex;flex-direction:column;gap:var(--space-2);}.commission-eligibility h2,.commission-eligibility p{margin:0;}.commission-eligibility h2{font:700 17px var(--font-display);}.commission-eligibility p{color:var(--ink-soft);font-size:13px;line-height:1.55;}.commission-eligibility strong{color:var(--brand-red-text);}
@@ -808,3 +812,7 @@ body.dark-theme .detail-action-btn{
 @media (max-width: 520px){
   .digitos-grid{ grid-template-columns:1fr; }
   .digito-card{ min-height:260px; }}
+
+/* ===== Actualización M3 nativa (sin border: 0 !important global) ===== */
+.utility-nav,.utility-links__menu,.sidebar,.topbar,.digito-card,.costos-panel,.extra-block,.calc-card,.stat,.detail-segment-tag,.updated-badge,.admin-card,.validation-column,.commission-summary__item,.commission-step,.commission-month,.calculator-select__menu,.document-frame-wrap,.floating-window,.site-auth-card,.profiling-card,.profiling-options-section,.profiling-suggested-card,.profiling-alt-card,.redencion-container,.redencion-card,.waiver-block,.modal-box{border:1px solid var(--card-border);box-shadow:var(--shadow);}
+.tcard,.tcard:hover,body.dark-mode .tcard,body.dark-mode .tcard:hover,body.custom-background .tcard{border:1px solid var(--card-border);box-shadow:none;}

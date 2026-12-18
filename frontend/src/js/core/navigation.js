@@ -367,6 +367,7 @@ function renderHome() {
   const firstSet = track.querySelector(".card-set");
   let cloneCount = 0;
   let ribbonAnimation = null;
+  const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const updateSpeed = () => {
     const width = firstSet.getBoundingClientRect().width;
@@ -393,13 +394,14 @@ function renderHome() {
         ? (Number(ribbonAnimation.currentTime) || 0) / previousDuration
         : 0;
       const wasPaused = ribbonAnimation?.playState === "paused";
+      const shouldPause = wasPaused || (!ribbonAnimation && reducedMotionPreference.matches);
       ribbonAnimation?.cancel();
       ribbonAnimation = track.animate(
         [{ transform: "translateX(0)" }, { transform: `translateX(${-width}px)` }],
         { duration: duration * 1000, easing: "linear", iterations: Infinity },
       );
       ribbonAnimation.currentTime = progress * duration * 1000;
-      if (wasPaused) ribbonAnimation.pause();
+      if (shouldPause) ribbonAnimation.pause();
     }
   };
   const getCardStep = () =>
@@ -419,6 +421,15 @@ function renderHome() {
       "aria-label",
       `${isPaused ? "Reanudar" : "Pausar"} movimiento automático`,
     );
+    toggle.textContent = isPaused ? "Reanudar" : "Pausar";
+  });
+  reducedMotionPreference.addEventListener("change", ({ matches }) => {
+    if (!ribbonAnimation) return;
+    if (matches) ribbonAnimation.pause();
+    else ribbonAnimation.play();
+    const isPaused = ribbonAnimation.playState === "paused";
+    toggle.setAttribute("aria-pressed", String(isPaused));
+    toggle.setAttribute("aria-label", `${isPaused ? "Reanudar" : "Pausar"} movimiento automático`);
     toggle.textContent = isPaused ? "Reanudar" : "Pausar";
   });
   cont.querySelectorAll(".carousel-manual-control").forEach((button) => {
@@ -444,6 +455,11 @@ function renderHome() {
   cardCarouselResizeObserver.observe(carousel);
   cardCarouselResizeObserver.observe(firstSet);
   updateSpeed();
+  if (reducedMotionPreference.matches) {
+    toggle.setAttribute("aria-pressed", "true");
+    toggle.setAttribute("aria-label", "Reanudar movimiento automático");
+    toggle.textContent = "Reanudar";
+  }
 }
 
 /* ============================================================

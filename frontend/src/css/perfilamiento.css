@@ -1486,3 +1486,10 @@ body.custom-background .profiling-option-btn.is-selected .profiling-option-btn__
   position: static;
   top: auto;
 }
+
+/* ===== Actualización M3 nativa ===== */
+.profiling-option-btn,.profiling-interest-chip,.profiling-card-chip,.profiling-btn{border-radius:999px;border:1px solid var(--card-border);transition:background-color 150ms cubic-bezier(.2,0,0,1),border-color 150ms cubic-bezier(.2,0,0,1),color 150ms cubic-bezier(.2,0,0,1);}
+.profiling-option-btn:hover,.profiling-interest-chip:hover,.profiling-card-chip:hover,.profiling-alt-card:hover{transform:none;box-shadow:none;}
+.profiling-option-btn.is-selected{background:color-mix(in srgb,var(--brand-teal) 14%,var(--paper));border-color:var(--brand-teal);box-shadow:none;}
+.profiling-interest-chip.is-selected{background:color-mix(in srgb,var(--brand-red) 14%,var(--paper));border-color:var(--brand-red);box-shadow:none;}
+.profiling-result-card{border:1px solid var(--brand-teal);box-shadow:none;}

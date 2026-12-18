@@ -2243,11 +2243,7 @@ body.custom-background .tcard {
   box-shadow: none;
 }
 
-html:not([data-visual-style="soft"]) *,
-html:not([data-visual-style="soft"]) *::before,
-html:not([data-visual-style="soft"]) *::after {
-  border: 0 !important;
-}
+
 
 /* ===== contraste-texto.css ===== */
 .profiling-recommendation-eyebrow,
@@ -2440,3 +2436,9 @@ body.custom-background .utility-nav__updated time {
   background: var(--custom-control-background);
   color: var(--custom-control-text) !important;
 }
+
+/* ===== Actualización M3 nativa ===== */
+.personalization-menu__trigger,.visual-style-toggle{border-radius:999px;border:1px solid var(--sidebar-border);transition:background-color 150ms cubic-bezier(.2,0,0,1);}
+.personalization-menu__trigger:hover,.personalization-menu__trigger[aria-expanded="true"],.visual-style-toggle:hover,html[data-visual-style="soft"] .personalization-menu__trigger:hover,html[data-visual-style="soft"] .personalization-menu__trigger[aria-expanded="true"],html[data-visual-style="soft"] .visual-style-toggle:hover{background:var(--sidebar-hover);box-shadow:none;}
+.personalization-menu__panel{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);transform-origin:top right;animation:m3MenuIn 150ms cubic-bezier(.05,.7,.1,1) both;}
+@keyframes m3MenuIn{from{opacity:0;transform:translateY(-4px) scale(.97);}to{opacity:1;transform:none;}}

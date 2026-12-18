@@ -283,9 +283,8 @@ a{ color:inherit; }
 /* ---------- Área de contenido ---------- */
 .main{flex:1; min-width:0; padding:0;}
 .main > .view{margin:var(--space-4) var(--space-5) var(--space-6);padding:var(--space-8);border:0;background:transparent;box-shadow:none;}
-.view{ display:none; animation:fade .35s ease; }
+.view{ display:none; }
 .view.active{ display:block; }
-@keyframes fade{ from{ opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
 
 
 /* ===== documentos.css ===== */
@@ -548,15 +547,15 @@ body.iframe-scroll-active{overflow:hidden;}
 .card-track.is-paused{animation-play-state:paused;}
 @keyframes card-carousel-scroll{to{transform:translate3d(var(--carousel-distance, -50%),0,0);}}
 .tcard{background:var(--paper); border-radius:var(--radius-md); overflow:visible; box-shadow:none; border:1px solid var(--line);
-  position:relative; aspect-ratio:600/379; flex:0 0 260px;text-align:left; padding:0; transition:transform .18s ease, box-shadow .18s ease;}
+  position:relative; aspect-ratio:600/379; flex:0 0 260px;text-align:left; padding:0; transition:transform .34s cubic-bezier(.2,.8,.2,1), box-shadow .34s cubic-bezier(.2,.8,.2,1);}
 /* El límite evita que las tarjetas crezcan excesivamente al reducir el zoom. */
 @container (min-width: 1001px){.tcard{flex-basis:min(calc((100cqw - 64px)/4), 300px);}}
 @container (max-width: 1000px){.tcard{flex-basis:min(calc((100cqw - 48px)/3), 300px);}}
 @container (max-width: 700px){.tcard{flex-basis:min(calc((100cqw - 32px)/2), 300px);}}
 @container (max-width: 420px){.tcard{flex-basis:min(calc(100cqw - 16px), 300px);}}
 .tcard:hover{ transform:translateY(-4px); box-shadow:none; }
-.tcard img{ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:drop-shadow(6px 6px 0 var(--elevation-border));transition:transform .25s ease; }
-.tcard .tc-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-2);padding:var(--space-12) var(--space-5) var(--space-5);border-radius:inherit;background:linear-gradient(180deg,hsl(197.65 100.00% 6.67% / .08) 0%,hsl(197.65 100.00% 6.67% / .72) 38%,hsl(197.65 100.00% 6.67% / .96) 100%);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;}
+.tcard img{ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:drop-shadow(6px 6px 0 var(--elevation-border));transition:transform .55s cubic-bezier(.2,.8,.2,1); }
+.tcard .tc-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-2);padding:var(--space-12) var(--space-5) var(--space-5);border-radius:inherit;background:linear-gradient(180deg,hsl(197.65 100.00% 6.67% / .08) 0%,hsl(197.65 100.00% 6.67% / .72) 38%,hsl(197.65 100.00% 6.67% / .96) 100%);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .28s ease,transform .42s cubic-bezier(.16,1,.3,1);}
 .tcard:hover .tc-body,.tcard:focus-visible .tc-body{opacity:1;transform:translateY(0);}
 .tcard:hover img,.tcard:focus-visible img{transform:scale(1.04);}
 .tcard .tc-segment{align-self:flex-start;display:inline-block;margin-bottom:0;padding:var(--space-2) var(--space-3);border-left:3px solid var(--segment-color);border-radius:4px;background:hsl(200.00 100.00% 4.71% / .72);color:#fff;font-size:11px;font-weight:700;letter-spacing:.35px;}
@@ -1059,4 +1058,44 @@ body.iframe-scroll-active{overflow:hidden;}
 @media (prefers-reduced-motion: no-preference){
 
   body{ transition:background-color .25s ease, color .25s ease; }
+}
+
+/* ===== Actualización M3 nativa ===== */
+.nav-item,.utility-action{border-radius:999px;border:1px solid transparent;transition:background-color 150ms cubic-bezier(.2,0,0,1),color 150ms cubic-bezier(.2,0,0,1);}
+.nav-item:hover,.utility-action:hover{background:var(--sidebar-hover);border-color:transparent;transform:none;}
+.nav-item.active,.utility-action.active{background:color-mix(in srgb,var(--brand-teal) 14%,var(--paper));border-color:transparent;color:var(--brand-teal-text);box-shadow:none;}
+.nav-item:hover .ico,.nav-item.active .ico{transform:none;background-color:currentColor;}
+
+/* Movimiento de marca: las vistas entran con una breve subida y enfoque. */
+.view.active {
+  animation: section-arrive 360ms cubic-bezier(.16, 1, .3, 1) both;
+  transform-origin: 50% 12%;
+}
+
+@keyframes section-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.994); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.nav-item,
+.utility-action,
+.internal-tab,
+.notes-button,
+.back-link {
+  transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .card-track { animation: none !important; }
 }
