@@ -134,8 +134,8 @@ const staticPageSections = `
     <div class="admin-card admin-tab-panel" id="admin-panel-users" data-admin-panel="users">
       <div class="admin-card__header"><div><h2>Usuarios y permisos</h2></div><button class="notes-button notes-button--secondary" id="adminRefreshUsers" type="button">Actualizar</button></div>
       <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
-      <section class="admin-user-create" aria-labelledby="adminCreateUserTitle">
-        <div class="admin-form-section__heading"><h3 id="adminCreateUserTitle">Dar de alta usuario</h3><p>El usuario podrá iniciar sesión con su nombre de usuario y contraseña.</p></div>
+      <details class="admin-user-create">
+        <summary class="admin-user-create__summary" id="adminCreateUserTitle"><span class="admin-user-create__title">Dar de alta usuario</span><span class="admin-user-create__description">El usuario podrá iniciar sesión con su nombre de usuario y contraseña.</span></summary>
         <form class="admin-user-create-form" id="adminCreateUserForm">
           <div class="admin-user-create-form__grid">
             <label for="adminCreateEmail">Correo electrónico<input id="adminCreateEmail" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required /></label>
@@ -145,7 +145,7 @@ const staticPageSections = `
           <p class="admin-form-help" id="adminCreatePasswordHelp">La contraseña debe tener al menos 8 caracteres.</p>
           <div class="admin-form-actions"><button class="notes-button" type="submit">Crear usuario</button></div>
         </form>
-      </section>
+      </details>
       <div class="admin-users-table-wrap">
         <table class="admin-users-table">
           <caption class="admin-users-table__caption">Usuarios registrados</caption>
