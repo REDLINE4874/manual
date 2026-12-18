@@ -88,13 +88,6 @@
   .commission-step{padding:var(--space-4);}
 }
 
-@media(prefers-reduced-motion:reduce){
-  .card-grid{overflow-x:auto;scrollbar-width:thin;}
-  .card-track{animation:none;will-change:auto;}
-  .card-set[aria-hidden="true"]{display:none;}
-  .carousel-toggle{display:none;}
-}
-
 @media print{
   .sidebar, .topbar, .back-link{ display:none !important; }
   .main{ padding:0; }

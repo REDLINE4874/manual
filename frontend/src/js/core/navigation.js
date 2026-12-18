@@ -365,26 +365,55 @@ function renderHome() {
   const carousel = cont.querySelector(".card-grid");
   const track = carousel.querySelector(".card-track");
   const firstSet = track.querySelector(".card-set");
-  const clone = firstSet.cloneNode(true);
-  clone.setAttribute("aria-hidden", "true");
-  clone.inert = true;
-  clone.querySelectorAll("button").forEach((button) => {
-    button.tabIndex = -1;
-  });
-  track.appendChild(clone);
+  let cloneCount = 0;
+  let ribbonAnimation = null;
 
   const updateSpeed = () => {
     const width = firstSet.getBoundingClientRect().width;
     if (!width) return;
-    const duration = width / 35;
+
+    const requiredClones = Math.max(1, Math.ceil(carousel.clientWidth / width));
+    while (cloneCount < requiredClones) {
+      const clone = firstSet.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.inert = true;
+      clone.querySelectorAll("button").forEach((button) => {
+        button.tabIndex = -1;
+      });
+      track.appendChild(clone);
+      cloneCount += 1;
+    }
+
+    track.style.setProperty("--carousel-distance", `${-width}px`);
+    const duration = width / 48;
     track.style.setProperty("--carousel-duration", `${duration}s`);
+    if (typeof track.animate === "function") {
+      const previousDuration = ribbonAnimation?.effect.getTiming().duration || duration * 1000;
+      const progress = ribbonAnimation
+        ? (Number(ribbonAnimation.currentTime) || 0) / previousDuration
+        : 0;
+      const wasPaused = ribbonAnimation?.playState === "paused";
+      ribbonAnimation?.cancel();
+      ribbonAnimation = track.animate(
+        [{ transform: "translateX(0)" }, { transform: `translateX(${-width}px)` }],
+        { duration: duration * 1000, easing: "linear", iterations: Infinity },
+      );
+      ribbonAnimation.currentTime = progress * duration * 1000;
+      if (wasPaused) ribbonAnimation.pause();
+    }
   };
   const getCardStep = () =>
     firstSet.querySelector(".tcard").getBoundingClientRect().width +
     parseFloat(getComputedStyle(firstSet).gap);
   const toggle = cont.querySelector(".carousel-toggle");
   toggle.addEventListener("click", () => {
-    const isPaused = track.classList.toggle("is-paused");
+    const isPaused = ribbonAnimation
+      ? ribbonAnimation.playState !== "paused"
+      : track.classList.toggle("is-paused");
+    if (ribbonAnimation) {
+      if (isPaused) ribbonAnimation.pause();
+      else ribbonAnimation.play();
+    }
     toggle.setAttribute("aria-pressed", String(isPaused));
     toggle.setAttribute(
       "aria-label",
@@ -395,14 +424,14 @@ function renderHome() {
   cont.querySelectorAll(".carousel-manual-control").forEach((button) => {
     button.addEventListener("click", () => {
       const direction = Number(button.dataset.direction);
-      const animation = track
+      const animation = ribbonAnimation || track
         .getAnimations()
         .find((item) => item.animationName === "card-carousel-scroll");
 
       if (animation) {
         const duration = Number(animation.effect.getComputedTiming().duration);
         const currentTime = Number(animation.currentTime) || 0;
-        const nextTime = currentTime + (direction * getCardStep() * 1000) / 35;
+        const nextTime = currentTime + (direction * getCardStep() * 1000) / 48;
         animation.currentTime = ((nextTime % duration) + duration) % duration;
         return;
       }
@@ -412,6 +441,7 @@ function renderHome() {
   });
   cardCarouselResizeObserver?.disconnect();
   cardCarouselResizeObserver = new ResizeObserver(updateSpeed);
+  cardCarouselResizeObserver.observe(carousel);
   cardCarouselResizeObserver.observe(firstSet);
   updateSpeed();
 }

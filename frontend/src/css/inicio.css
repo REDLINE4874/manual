@@ -24,10 +24,10 @@
 .card-grid::-webkit-scrollbar{display:none;}
 .card-grid:focus-visible{outline:2px solid var(--brand-teal);outline-offset:2px;}
 .card-track{display:flex;width:max-content;animation:card-carousel-scroll var(--carousel-duration, 40s) linear infinite;will-change:transform;}
-.card-set{display:flex;flex:0 0 auto;gap:var(--space-4);padding-right:var(--space-4);}
-.card-grid:hover .card-track,.card-grid:focus-within .card-track{animation-play-state:paused;}
+.card-set{display:flex;width:max-content;flex:0 0 auto;gap:var(--space-4);padding-right:var(--space-4);}
+.card-grid:focus-within .card-track{animation-play-state:paused;}
 .card-track.is-paused{animation-play-state:paused;}
-@keyframes card-carousel-scroll{to{transform:translateX(-50%);}}
+@keyframes card-carousel-scroll{to{transform:translate3d(var(--carousel-distance, -50%),0,0);}}
 .tcard{background:var(--paper); border-radius:var(--radius-md); overflow:visible; box-shadow:none; border:1px solid var(--line);
   position:relative; aspect-ratio:600/379; flex:0 0 260px;text-align:left; padding:0; transition:transform .18s ease, box-shadow .18s ease;}
 /* El límite evita que las tarjetas crezcan excesivamente al reducir el zoom. */

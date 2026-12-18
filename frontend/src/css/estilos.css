@@ -5,13 +5,13 @@
 @import url("./menu-lateral.css");
 @import url("./barra-movil.css");
 @import url("./comision.css");
-@import url("./inicio.css");
+@import url("./inicio.css?v=2");
 @import url("./validacion-tarjetas.css");
 @import url("./detalle-tarjetas.css");
 @import url("./digitos.css");
 @import url("./tema-oscuro.css");
 @import url("./calculadoras-y-modales.css");
-@import url("./adaptable.css?v=4");
+@import url("./adaptable.css?v=5");
 @import url("./fondo-personalizado.css");
 @import url("./autenticacion.css");
 @import url("./perfilamiento.css");
