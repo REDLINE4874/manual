@@ -864,7 +864,7 @@ body.dark-mode .profiling-card-chip.is-selected {
 }
 
 .profiling-eligibility-alert > div { display: grid; gap: var(--space-1); }
-.profiling-eligibility-alert strong { display: block; margin-bottom: 0; }
+.profiling-eligibility-alert strong { margin-bottom: 0; }
 .profiling-eligibility-alert p { margin: 0; }
 
 body.dark-mode .profiling-eligibility-alert,
