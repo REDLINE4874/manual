@@ -732,10 +732,6 @@ body.dark-mode .profiling-card-chip.is-selected {
   transition: transform 0.25s ease;
 }
 
-.profiling-suggested-card__img:hover {
-  transform: scale(1.04) rotate(-1deg);
-}
-
 .profiling-suggested-card__info h3 {
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -1102,12 +1098,6 @@ body.custom-background-dark .profiling-eligibility-alert--valid .profiling-eligi
   padding: var(--space-3) var(--space-4);
   cursor: pointer;
   transition: all 0.2s ease;
-}
-
-.profiling-alt-card:hover {
-  border-color: var(--brand-teal);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow);
 }
 
 .profiling-alt-card__info {
@@ -1489,7 +1479,7 @@ body.custom-background .profiling-option-btn.is-selected .profiling-option-btn__
 
 /* ===== Actualización M3 nativa ===== */
 .profiling-option-btn,.profiling-interest-chip,.profiling-card-chip,.profiling-btn{border-radius:999px;border:1px solid var(--card-border);transition:background-color 150ms cubic-bezier(.2,0,0,1),border-color 150ms cubic-bezier(.2,0,0,1),color 150ms cubic-bezier(.2,0,0,1);}
-.profiling-option-btn:hover,.profiling-interest-chip:hover,.profiling-card-chip:hover,.profiling-alt-card:hover{transform:none;box-shadow:none;}
+.profiling-option-btn:hover,.profiling-interest-chip:hover,.profiling-card-chip:hover{transform:none;box-shadow:none;}
 .profiling-option-btn.is-selected{background:color-mix(in srgb,var(--brand-teal) 14%,var(--paper));border-color:var(--brand-teal);box-shadow:none;}
 .profiling-interest-chip.is-selected{background:color-mix(in srgb,var(--brand-red) 14%,var(--paper));border-color:var(--brand-red);box-shadow:none;}
 .profiling-result-card{border:1px solid var(--brand-teal);box-shadow:none;}

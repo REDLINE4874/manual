@@ -63,8 +63,6 @@
 }
 @media (hover:none), (pointer:coarse){
   .tcard .tc-body{opacity:1;transform:none;}
-  .tcard:hover{transform:none;}
-  .tcard:hover img{transform:none;}
 }
 
 /* ===== detalle-tarjetas.css ===== */
@@ -705,12 +703,6 @@ body.dark-theme .detail-action-btn{
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.redencion-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-hover);
 }
 
 .redencion-card-icon {
@@ -830,4 +822,4 @@ body.dark-theme .detail-action-btn{
 
 /* ===== Actualización M3 nativa (sin border: 0 !important global) ===== */
 .utility-nav,.utility-links__menu,.sidebar,.topbar,.digito-card,.costos-panel,.extra-block,.calc-card,.stat,.detail-segment-tag,.updated-badge,.admin-card,.validation-column,.commission-summary__item,.commission-step,.commission-month,.calculator-select__menu,.document-frame-wrap,.floating-window,.site-auth-card,.profiling-card,.profiling-options-section,.profiling-suggested-card,.profiling-alt-card,.redencion-container,.redencion-card,.waiver-block,.modal-box{border:1px solid var(--card-border);box-shadow:var(--shadow);}
-.tcard,.tcard:hover,body.dark-mode .tcard,body.dark-mode .tcard:hover,body.custom-background .tcard{border:1px solid var(--card-border);box-shadow:none;}
+.tcard,body.dark-mode .tcard,body.custom-background .tcard{border:1px solid var(--card-border);box-shadow:none;}
