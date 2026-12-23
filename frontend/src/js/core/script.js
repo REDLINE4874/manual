@@ -42,6 +42,8 @@ const mobileInternalTabs = document.getElementById("internalTabs");
 const mobileMorePanel = document.createElement("section");
 mobileMorePanel.className = "mobile-navigation-more";
 mobileMorePanel.id = "mobileNavigationMore";
+mobileMorePanel.setAttribute("role", "dialog");
+mobileMorePanel.setAttribute("aria-modal", "true");
 mobileMorePanel.setAttribute("aria-labelledby", "mobileNavigationMoreTitle");
 mobileMorePanel.hidden = true;
 
@@ -49,11 +51,31 @@ const mobileMoreTitle = document.createElement("h2");
 mobileMoreTitle.id = "mobileNavigationMoreTitle";
 mobileMoreTitle.textContent = "Más opciones";
 
+const mobileMoreHeader = document.createElement("div");
+mobileMoreHeader.className = "mobile-navigation-more__header";
+const mobileMoreClose = document.createElement("button");
+mobileMoreClose.className = "mobile-navigation-more__close";
+mobileMoreClose.type = "button";
+mobileMoreClose.setAttribute("aria-label", "Cerrar opciones de navegación");
+mobileMoreClose.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>';
+mobileMoreHeader.append(mobileMoreTitle, mobileMoreClose);
+
+const tabletDrawerToggle = document.createElement("button");
+tabletDrawerToggle.className = "tablet-navigation-drawer-toggle";
+tabletDrawerToggle.type = "button";
+tabletDrawerToggle.setAttribute("aria-label", "Abrir menú de navegación");
+tabletDrawerToggle.setAttribute("aria-controls", mobileMorePanel.id);
+tabletDrawerToggle.setAttribute("aria-expanded", "false");
+tabletDrawerToggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>';
+utilityNav?.append(tabletDrawerToggle);
+const tabletDrawerTogglePlaceholder = document.createComment("");
+tabletDrawerToggle.before(tabletDrawerTogglePlaceholder);
+
 const mobilePreferencesBar = document.createElement("div");
 mobilePreferencesBar.className = "mobile-preferences-bar";
 mobilePreferencesBar.id = "mobilePreferencesBar";
 mobilePreferencesBar.setAttribute("role", "group");
-mobilePreferencesBar.setAttribute("aria-label", "Navegación superior");
+mobilePreferencesBar.setAttribute("aria-label", "Abrir navegación y preferencias");
 
 const mobileMoreSections = document.createElement("div");
 mobileMoreSections.className = "mobile-navigation-more__sections";
@@ -102,30 +124,44 @@ mobileMoreSections.append(
   mobileToolsSection,
   mobilePagesSection,
 );
-mobileMorePanel.append(mobileMoreTitle, mobileMoreSections);
+const mobileNavigationSections = [
+  mobileCardSection,
+  mobileToolsSection,
+  mobilePagesSection,
+];
+const tabletDrawerControls = document.createElement("div");
+tabletDrawerControls.className = "tablet-navigation-drawer__controls";
+tabletDrawerControls.setAttribute("aria-label", "Preferencias y cuenta");
+const tabletDrawerControlsTitle = document.createElement("h3");
+tabletDrawerControlsTitle.className = "tablet-navigation-drawer__controls-title";
+tabletDrawerControlsTitle.textContent = "Preferencias y cuenta";
+tabletDrawerControls.append(tabletDrawerControlsTitle);
+mobileMorePanel.append(mobileMoreHeader, mobileMoreSections, tabletDrawerControls);
 
 const mobileNavigationCategories = [
+  {
+    label: "Inicio",
+    action: () => showView("home"),
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3.5 10 8.5-7 8.5 7v9.5a1 1 0 0 1-1 1h-5.2v-6.2H9.7v6.2H4.5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>',
+  },
   {
     label: "Tarjetas",
     section: mobileCardSection,
     icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M3 9h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>',
   },
   {
-    label: "Herramientas",
-    section: mobileToolsSection,
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v2m0 13v2m8.5-8.5h-2m-13 0h-2m14.01-6.01-1.42 1.42M7.91 16.09l-1.42 1.42m11.02 0-1.42-1.42M7.91 7.91 6.49 6.49" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"></circle></svg>',
-  },
-  {
     label: "Secciones",
     section: mobilePagesSection,
-    icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M14 4v4h4M9 13h6m-6 3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>',
+    icon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><circle cx="4.5" cy="6" r="1" fill="currentColor"></circle><circle cx="4.5" cy="12" r="1" fill="currentColor"></circle><circle cx="4.5" cy="18" r="1" fill="currentColor"></circle></svg>',
   },
 ].map((category) => {
   const button = document.createElement("button");
   button.className = "mobile-navigation-category-toggle";
   button.type = "button";
-  button.setAttribute("aria-controls", category.section.id);
-  button.setAttribute("aria-expanded", "false");
+  if (category.section) {
+    button.setAttribute("aria-controls", category.section.id);
+    button.setAttribute("aria-expanded", "false");
+  }
   button.innerHTML = `${category.icon}<span>${category.label}</span>`;
   category.button = button;
   utilityNav?.append(button);
@@ -134,53 +170,91 @@ const mobileNavigationCategories = [
 
 let activeMobileCategory = null;
 
-function positionMobileNavigationPanel(button) {
-  const bounds = button.getBoundingClientRect();
-  const panelWidth = Math.min(340, window.innerWidth - 24);
-  const inlineStart = Math.max(
-    12,
-    Math.min(
-      bounds.left + (bounds.width - panelWidth) / 2,
-      window.innerWidth - panelWidth - 12,
-    ),
-  );
-  mobileMorePanel.style.insetInlineStart = `${inlineStart}px`;
-  mobileMorePanel.style.insetInlineEnd = "auto";
-}
-
 function closeMobileNavigationPanel(restoreFocus = false) {
-  const focusTarget = activeMobileCategory?.button;
+  const focusTarget = mobileMoreTitle.textContent === "Navegación"
+    ? tabletDrawerToggle
+    : activeMobileCategory?.button;
   mobileMorePanel.hidden = true;
+  mobileMorePanel.classList.remove("mobile-navigation-more--drawer");
+  mobileMorePanel.classList.remove("mobile-navigation-more--sheet");
+  tabletDrawerToggle.setAttribute("aria-expanded", "false");
+  tabletDrawerToggle.setAttribute("aria-label", "Abrir menú de navegación");
+  mobileNavigationSections.forEach((section) => {
+    section.hidden = true;
+  });
   mobileNavigationCategories.forEach((category) => {
-    category.section.hidden = true;
-    category.button.setAttribute("aria-expanded", "false");
+    if (category.section) category.button.setAttribute("aria-expanded", "false");
     category.button.classList.remove("is-open");
   });
   activeMobileCategory = null;
   if (restoreFocus) focusTarget?.focus();
 }
 
+mobileMoreClose.addEventListener("click", () => closeMobileNavigationPanel(true));
+tabletDrawerToggle.addEventListener("click", () => {
+  if (!mobileMorePanel.hidden) {
+    closeMobileNavigationPanel(true);
+    return;
+  }
+
+  mobileNavigationSections.forEach((section) => {
+    section.hidden = false;
+  });
+  mobileNavigationCategories.forEach((category) => {
+    if (category.section) category.button.setAttribute("aria-expanded", "false");
+    category.button.classList.remove("is-open");
+  });
+  activeMobileCategory = null;
+  mobileMoreTitle.textContent = "Navegación";
+  mobileMorePanel.classList.remove("mobile-navigation-more--sheet");
+  mobileMorePanel.classList.add("mobile-navigation-more--drawer");
+  mobileMorePanel.hidden = false;
+  tabletDrawerToggle.setAttribute("aria-expanded", "true");
+  tabletDrawerToggle.setAttribute("aria-label", "Cerrar menú de navegación");
+  mobileMoreClose.focus();
+});
+
 mobileNavigationCategories.forEach((category) => {
   category.button.addEventListener("click", () => {
+    if (!category.section) {
+      if (!mobileMorePanel.hidden) closeMobileNavigationPanel();
+      category.action();
+      return;
+    }
+
     if (!mobileMorePanel.hidden && activeMobileCategory === category) {
       closeMobileNavigationPanel();
       return;
     }
 
+    mobileNavigationSections.forEach((section) => {
+      section.hidden = section !== category.section;
+    });
     mobileNavigationCategories.forEach((item) => {
       const isSelected = item === category;
-      item.section.hidden = !isSelected;
-      item.button.setAttribute("aria-expanded", String(isSelected));
+      if (item.section) item.button.setAttribute("aria-expanded", String(isSelected));
       item.button.classList.toggle("is-open", isSelected);
     });
+    mobileMorePanel.classList.remove("mobile-navigation-more--drawer");
+    mobileMorePanel.classList.add("mobile-navigation-more--sheet");
+    tabletDrawerToggle.setAttribute("aria-expanded", "false");
+    tabletDrawerToggle.setAttribute("aria-label", "Abrir menú de navegación");
     activeMobileCategory = category;
     mobileMoreTitle.textContent = category.label;
     mobileMorePanel.hidden = false;
-    positionMobileNavigationPanel(category.button);
+    mobileMoreClose.focus();
   });
 });
 
 mobileMorePanel.addEventListener("click", (event) => {
+  if (
+    event.target === mobileMorePanel &&
+    mobileMorePanel.classList.contains("mobile-navigation-more--sheet")
+  ) {
+    closeMobileNavigationPanel();
+    return;
+  }
+
   const action = event.target.closest(
     'a[href], .nav-item[data-card], .nav-item[data-view], .internal-tab, .utility-action[data-view], #adminNavButton, #authButton',
   );
@@ -192,6 +266,7 @@ document.addEventListener("click", (event) => {
   if (
     !mobileMorePanel.hidden &&
     !mobileMorePanel.contains(event.target) &&
+    !tabletDrawerToggle.contains(event.target) &&
     !mobileNavigationCategories.some((category) =>
       category.button.contains(event.target),
     )
@@ -214,10 +289,10 @@ const mobileNavigationItems = [
     .map((element) => ({ element, target: mobileToolsItems })),
   { element: mobileHomeButton, target: mobilePagesItems },
   { element: mobileInternalTabs, target: mobilePagesItems },
-  { element: utilityNav?.querySelector(".utility-nav__updated"), target: mobilePreferencesBar },
-  { element: utilityLinks, target: mobilePreferencesBar },
-  { element: utilityNav?.querySelector(".utility-nav__appearance"), target: mobilePreferencesBar },
-  { element: document.getElementById("authButton"), target: utilityNav },
+  { element: utilityNav?.querySelector(".utility-nav__updated"), target: tabletDrawerControls },
+  { element: utilityLinks, target: tabletDrawerControls },
+  { element: utilityNav?.querySelector(".utility-nav__appearance"), target: tabletDrawerControls },
+  { element: document.getElementById("authButton"), target: tabletDrawerControls },
   { element: document.getElementById("adminNavButton"), target: mobilePagesItems },
 ]
   .filter((item) => item.element)
@@ -227,9 +302,17 @@ function updateMobileNavigation() {
   if (!utilityNav || !mobileNavigationActions) return;
 
   const isMobile = mobileNavigationMedia.matches;
+  const wasMobile = utilityNav.classList.contains("utility-nav--mobile");
   utilityNav.classList.toggle("utility-nav--mobile", isMobile);
+  if (wasMobile !== isMobile && !mobileMorePanel.hidden) {
+    closeMobileNavigationPanel();
+  }
 
   if (isMobile) {
+    if (tabletDrawerToggle.parentElement !== mobilePreferencesBar) {
+      mobilePreferencesBar.append(tabletDrawerToggle);
+    }
+
     if (!mobileNavigationItems[0].placeholder) {
       if (typeof closeSidebar === "function") closeSidebar();
       mobileNavigationItems.forEach((item) => {
@@ -237,12 +320,22 @@ function updateMobileNavigation() {
         item.element.before(item.placeholder);
         item.target.append(item.element);
       });
+    } else {
+      mobileNavigationItems.forEach((item) => {
+        if (item.element.parentElement !== item.target) {
+          item.target.append(item.element);
+        }
+      });
     }
     if (mobileHomeLabel) mobileHomeLabel.textContent = "Inicio";
     mobileHomeButton?.setAttribute("aria-label", "Inicio");
     utilityNav.setAttribute("aria-label", "Navegación principal");
   } else {
     closeMobileNavigationPanel();
+    tabletDrawerToggle.setAttribute("aria-expanded", "false");
+    if (tabletDrawerTogglePlaceholder.isConnected) {
+      tabletDrawerTogglePlaceholder.replaceWith(tabletDrawerToggle);
+    }
     mobileNavigationItems.forEach((item) => {
       if (item.placeholder?.isConnected) item.placeholder.replaceWith(item.element);
       item.placeholder = null;
@@ -253,9 +346,6 @@ function updateMobileNavigation() {
   }
 
   updateUtilityNavOverflow();
-  if (isMobile && activeMobileCategory && !mobileMorePanel.hidden) {
-    positionMobileNavigationPanel(activeMobileCategory.button);
-  }
 }
 
 window.addEventListener("resize", updateMobileNavigation);
