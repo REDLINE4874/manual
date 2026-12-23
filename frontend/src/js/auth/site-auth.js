@@ -12,7 +12,7 @@ siteAuthScreen.className = "site-auth-screen";
 siteAuthScreen.id = "siteAuthScreen";
 siteAuthScreen.setAttribute("aria-labelledby", "siteAuthTitle");
 siteAuthScreen.innerHTML = `
-  <div class="site-auth-card">
+  <div class="site-auth-card" data-reveal="zoom">
     <div class="site-auth-brand">
       <img class="site-auth-logo" src="assets/icons/talent.svg" alt="Talent Group" />
     </div>

@@ -337,6 +337,11 @@ class ThemeToggle extends HTMLElement {
   top:27%;
   left:64%;
 }
+
+@media (prefers-reduced-motion: reduce){
+  .switch,.clouds,.stars,.knob,.knob .crater{transition:none;}
+  .switch:active{transform:none;}
+}
       </style>
 
       <button class="switch" part="switch" role="switch" aria-checked="false" aria-label="Cambiar entre modo claro y oscuro">

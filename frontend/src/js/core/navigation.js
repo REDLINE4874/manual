@@ -319,12 +319,12 @@ function renderHome() {
           <button class="carousel-toggle" type="button" aria-pressed="false" aria-label="Pausar movimiento automático">Pausar</button>
         </div>
       </div>
-      <div class="card-grid" id="card-carousel" role="region" aria-label="Todas las tarjetas" tabindex="0">
+      <div class="card-grid" id="card-carousel" role="region" aria-label="Todas las tarjetas" tabindex="0" data-reveal-group>
         <div class="card-track">
           <div class="card-set">
-            ${CARDS.map((c) => {
+            ${CARDS.map((c, index) => {
               const segment = SEGMENTS.find((item) => item.id === c.segment);
-              return `<button class="tcard" onclick="openCard('${c.id}')">
+              return `<button class="tcard" data-reveal="up" style="--i:${index}" onclick="openCard('${c.id}')">
                 <img src="${c.image}" alt="${c.name}">
                 <div class="tc-body">
                   <span class="tc-segment" style="--segment-color:${segment?.bar || "var(--brand-teal)"}">${segment?.label || "Otros"}</span>
@@ -347,8 +347,8 @@ function renderHome() {
       </div>
             <p class="validation-warning"><strong>Importante:</strong> las tarjetas marcadas como “No autentican” no deben continuar en el proceso.</p>
       <div class="validation-columns" role="list" aria-label="Clasificación de tarjetas que autentican y que no autentican">
-        ${VALID_CARD_GROUPS.map((group) => `
-          <article class="validation-column ${group.statusClass}" role="listitem">
+        ${VALID_CARD_GROUPS.map((group, index) => `
+          <article class="validation-column ${group.statusClass}" role="listitem" data-reveal="up" style="--i:${index}">
             <header class="validation-column-header">
               <h3>${group.category}</h3>
               <span class="validation-status">${group.status}</span>
@@ -455,6 +455,7 @@ function renderHome() {
   cardCarouselResizeObserver.observe(carousel);
   cardCarouselResizeObserver.observe(firstSet);
   updateSpeed();
+  window.refreshMotionReveals?.();
   if (reducedMotionPreference.matches) {
     toggle.setAttribute("aria-pressed", "true");
     toggle.setAttribute("aria-label", "Reanudar movimiento automático");
@@ -534,6 +535,7 @@ function showView(name) {
   });
   closeSidebar();
   window.scrollTo({ top: 0, behavior: "smooth" });
+  window.refreshMotionReveals?.();
 }
 
 function openExternalView(url, title = "Contenido externo") {

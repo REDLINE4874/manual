@@ -141,6 +141,13 @@ function openCard(id) {
     ${extraContentHtml}
   `;
 
+  cont.querySelectorAll("*").forEach((element) => {
+    if (element.matches("[data-reveal], [data-reveal-group]")) return;
+    const siblingIndex = Array.from(element.parentElement.children).indexOf(element);
+    element.dataset.reveal = "up";
+    element.style.setProperty("--i", String(siblingIndex));
+  });
+
   cont.querySelectorAll(".benefit-link-button").forEach((button) => {
     button.addEventListener("click", () => {
       const modalType = button.getAttribute("data-modal-type");

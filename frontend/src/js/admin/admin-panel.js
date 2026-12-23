@@ -123,6 +123,9 @@ async function loadAdminUsers() {
     <td class="admin-users-table__actions"><button class="notes-button notes-button--secondary" type="button" data-user-id="${escapeAdminHtml(user.id)}" data-next-blocked="${!user.blocked}" ${user.role === "admin" ? "disabled title=\"Los administradores no se pueden bloquear\"" : ""}>${user.role === "admin" ? "Protegido" : user.blocked ? "Desbloquear" : "Bloquear"}</button>
     <button class="notes-button notes-button--secondary" type="button" data-password-user-id="${escapeAdminHtml(user.id)}" data-password-username="${escapeAdminHtml(user.username)}">Cambiar contraseña</button>
     <button class="notes-button notes-button--secondary" type="button" data-delete-user-id="${escapeAdminHtml(user.id)}" data-delete-username="${escapeAdminHtml(user.username)}" ${user.role === "admin" ? "disabled title=\"Los administradores no se pueden eliminar\"" : ""}>Eliminar</button></td></tr>`).join("");
+  if (document.getElementById("view-admin")?.classList.contains("active")) {
+    window.refreshMotionReveals?.();
+  }
   setAdminStatus(`${data?.length || 0} usuario(s) encontrado(s).`);
   return true;
 }

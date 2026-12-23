@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="src/css/perfilamiento.css?v=1" />
     <link rel="stylesheet" href="src/css/administracion.css?v=1" />
     <link rel="stylesheet" href="src/css/personalizacion.css?v=1" />
+    <link rel="stylesheet" href="src/css/motion.css" />
     <!-- JS -->
     <script src="src/js/core/page-sections.js" defer></script>
     <script
@@ -53,6 +54,7 @@
     <script src="src/js/ui/modals.js" defer></script>
     <script src="src/js/features/profiling.js" defer></script>
     <script src="src/js/core/script.js?v=4" defer></script>
+    <script src="src/js/components/motion.js" defer></script>
     <script src="src/js/components/theme-toggle.js" defer></script>
     <script src="src/js/components/theme-background-picker.js?v=2" defer></script>
     <script src="src/js/components/personalization-menu.js" defer></script>
@@ -341,8 +343,8 @@
           </div>
         </nav>
         <section class="view active" id="view-home">
-          <div class="hero">
-            <div>
+          <div class="hero" data-reveal-group>
+            <div data-reveal="up">
               <span class="eyebrow"
                 >Manual actualizado ·
                 <span id="manualUpdatedHero">25/09/2026</span></span
@@ -353,6 +355,8 @@
               class="notes-button profiling-launcher"
               type="button"
               data-view="perfilamiento"
+              data-reveal="up"
+              style="--i: 1"
             >
               <span
                 class="ico"

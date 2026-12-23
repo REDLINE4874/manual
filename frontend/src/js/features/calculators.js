@@ -88,10 +88,19 @@ function enhanceCustomSelect(select) {
     });
   };
 
-  Array.from(select.options).forEach((option) => {
+  const staggerStep = getComputedStyle(document.documentElement)
+    .getPropertyValue("--stagger-step")
+    .trim();
+  const staggerValue = Number.parseFloat(staggerStep);
+  const staggerStepMs = staggerStep.endsWith("s") && !staggerStep.endsWith("ms")
+    ? staggerValue * 1000
+    : staggerValue;
+
+  Array.from(select.options).forEach((option, index) => {
     const item = document.createElement("button");
     item.type = "button";
     item.className = "calculator-select__option";
+    item.style.setProperty("--stagger", `${Math.max(0, index * staggerStepMs)}ms`);
     item.dataset.value = option.value;
     item.textContent = option.textContent;
     item.setAttribute("role", "option");
